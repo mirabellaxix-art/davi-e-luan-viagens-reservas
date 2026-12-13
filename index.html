@@ -692,41 +692,108 @@
     let currentListFilter = 'all';
     let pendingConfirmCallback = null;
 
-    // Inicialização ao carregar a página
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      ensureInitialData();
-      applySettingsToUI();
-      renderTripSelector();
-      renderAll();
-      lucide.createIcons();
-    });
+   async function syncFromSupabase(forceRender = true) {
+  const sb = window.supabaseAgencia;
+  if (!sb) return;
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          appState = {
-            ...appState,
-            ...parsed,
-            settings: { ...appState.settings, ...(parsed.settings || {}) }
-          };
-        }
-      } catch (err) {
-        console.error('Erro ao ler localStorage:', err);
-        showToast('Não foi possível carregar dados salvos anteriormente.', 'error');
-      }
-    }
+  try {
+    const { data: sessionData } = await sb.auth.getSession();
+    if (!sessionData || !sessionData.session) return;
 
-    function saveState() {
+    const { data, error } = await sb
+      .from('agencia_estado')
+      .select('dados, atualizado_em')
+      .eq('id', 'principal')
+      .single();
+
+    if (error || !data || !data.dados) return;
+
+    const nuvem = data.dados;
+    if (nuvem && typeof nuvem === 'object' && Array.isArray(nuvem.trips)) {
+      appState = {
+        ...appState,
+        ...nuvem,
+        settings: { ...appState.settings, ...(nuvem.settings || {}) }
+      };
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (err) {
-        console.error('Erro ao salvar no localStorage:', err);
-        showToast('Erro ao salvar alterações no navegador.', 'error');
+      } catch (e) {}
+
+      if (forceRender) {
+        if (typeof ensureInitialData === 'function') ensureInitialData();
+        if (typeof applySettingsToUI === 'function') applySettingsToUI();
+        if (typeof renderAll === 'function') renderAll();
+        if (typeof renderTripsSelect === 'function') renderTripsSelect();
+        if (typeof renderSeatsMap === 'function') renderSeatsMap();
+        if (typeof renderPassengersList === 'function') renderPassengersList();
       }
     }
+  } catch (err) {
+    console.error('Erro ao sincronizar do Supabase:', err);
+  }
+}
+
+async function pushToSupabase() {
+  const sb = window.supabaseAgencia;
+  if (!sb) return;
+
+  try {
+    const { data: sessionData } = await sb.auth.getSession();
+    if (!sessionData || !sessionData.session) return;
+
+    const { error } = await sb
+      .from('agencia_estado')
+      .upsert({
+        id: 'principal',
+        dados: appState,
+        atualizado_em: new Date().toISOString()
+      }, { onConflict: 'id' });
+
+    if (error) {
+      console.error('Erro ao enviar para o Supabase:', error);
+    }
+  } catch (err) {
+    console.error('Falha de rede ao enviar para o Supabase:', err);
+  }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      appState = {
+        ...appState,
+        ...parsed,
+        settings: { ...appState.settings, ...(parsed.settings || {}) }
+      };
+    }
+  } catch (err) {
+    console.error('Erro ao ler localStorage:', err);
+    if (typeof showToast === 'function') {
+      showToast('Não foi possível carregar dados salvos anteriormente.', 'error');
+    }
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (err) {
+    console.error('Erro ao salvar no localStorage:', err);
+    if (typeof showToast === 'function') {
+      showToast('Erro ao salvar alterações no navegador.', 'error');
+    }
+  }
+  pushToSupabase();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  if (typeof ensureInitialData === 'function') ensureInitialData();
+  if (typeof applySettingsToUI === 'function') applySettingsToUI();
+  setTimeout(() => syncFromSupabase(true), 600);
+});
 
     // Cria as reservas padrão das poltronas 03 e 04 para motoristas
     function buildDefaultDriverSeats(driverNames = '') {
