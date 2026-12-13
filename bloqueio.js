@@ -48,7 +48,7 @@
 
   async function iniciarAuth() {
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
+window.supabaseAgencia = sb;
     const { data: sessaoData } = await sb.auth.getSession();
     if (sessaoData && sessaoData.session) {
       liberarPainel(sb, sessaoData.session.user);
