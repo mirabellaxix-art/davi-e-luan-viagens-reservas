@@ -675,24 +675,24 @@
     // =========================================================================
     const STORAGE_KEY = 'davi_luan_viagens_sistema_v2';
 
-    let appState = {
-      settings: {
-        agencyName: 'Davi e Luan Viagens e Turismo',
-        agencyPhone: '(74) 99999-0000',
-        ticketFormat: 'a5',
-        attendants: ['Vitória', 'Michele'],
-        activeAttendant: 'Vitória',
-        boardingSuggestions: ['Agência / Rodoviária', 'Praça Central', 'Posto do Trevo', 'Distrito / Povoado'],
-        dropoffSuggestions: ['Terminal Tietê - SP', 'Terminal Barra Funda - SP', 'Osasco / Guarulhos', 'Feira de Santana - BA']
-      },
-      activeTripId: null,
-      trips: []
-    };
+ let appState = {
+  settings: {
+    agencyName: 'Davi e Luan Viagens e Turismo',
+    agencyPhone: '(74) 99999-0000',
+    ticketFormat: 'a5',
+    attendants: ['Vitória', 'Michele'],
+    activeAttendant: 'Vitória',
+    boardingSuggestions: ['Agência / Rodoviária', 'Praça Central', 'Posto do Trevo', 'Distrito / Povoado'],
+    dropoffSuggestions: ['Terminal Tietê - SP', 'Terminal Barra Funda - SP', 'Osasco / Guarulhos', 'Feira de Santana - BA']
+  },
+  activeTripId: null,
+  trips: []
+};
 
-    let currentListFilter = 'all';
-    let pendingConfirmCallback = null;
+let currentListFilter = 'all';
+let pendingConfirmCallback = null;
 
-   async function syncFromSupabase(forceRender = true) {
+async function syncFromSupabase(forceRender = true) {
   const sb = window.supabaseAgencia;
   if (!sb) return;
 
