@@ -92,7 +92,9 @@ window.supabaseAgencia = sb;
 
   function liberarPainel(sb, user) {
     overlay.remove();
-
+if (typeof window.syncFromSupabase === "function") {
+      window.syncFromSupabase(true);
+    }
     const btnSair = document.createElement("button");
     const nome = (user.email || "").split("@")[0];
     btnSair.textContent = "Sair (" + nome + ")";
