@@ -1473,100 +1473,123 @@ Qualquer dúvida, estamos à disposição!`;
       showToast(`Passageiro migrado para a poltrona ${String(targetSeat).padStart(2, '0')} (${formatDateBR(targetTrip.date)})!`, 'success');
     }
 
-    function openSeatModal(seatNum, posLabel) {
-      const trip = getActiveTrip();
-      if (!trip) return;
+function openSeatModal(seatNum, posLabel) {
+  const trip = getActiveTrip();
+  if (!trip) return;
 
-      const res = (trip.reservations || {})[seatNum];
-      const padded = String(seatNum).padStart(2, '0');
-      const migrateBox = document.getElementById('migrate-passenger-box');
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+  const setVal = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+  };
+  const toggleCls = (id, cls, add) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (add) el.classList.add(cls);
+    else el.classList.remove(cls);
+  };
 
-      document.getElementById('form-seat-num').value = seatNum;
-      document.getElementById('modal-seat-number').textContent = padded;
-      document.getElementById('modal-seat-position').textContent = `Posição: ${posLabel || getSeatPositionLabel(seatNum)}`;
-      document.querySelectorAll('input[name="priority"]').forEach(cb => cb.checked = false);
+  const res = (trip.reservations || {})[seatNum];
+  const padded = String(seatNum).padStart(2, '0');
 
-      const driverBanner = document.getElementById('driver-seat-banner');
-      const btnRestoreDriver = document.getElementById('btn-restore-driver');
-      const modalBadge = document.getElementById('modal-seat-badge');
+  setVal('form-seat-num', seatNum);
+  setText('modal-seat-number', padded);
+  setText('modal-seat-position', `Posição: ${posLabel || getSeatPositionLabel(seatNum)}`);
+  document.querySelectorAll('input[name="priority"]').forEach(cb => { cb.checked = false; });
 
-      driverBanner.classList.add('hidden');
-      btnRestoreDriver.classList.add('hidden');
-      migrateBox.classList.add('hidden');
-      modalBadge.className = 'bg-emerald-500 text-slate-950 font-extrabold text-lg w-11 h-11 rounded-xl flex items-center justify-center shadow';
+  toggleCls('driver-seat-banner', 'hidden', true);
+  toggleCls('btn-restore-driver', 'hidden', true);
+  toggleCls('migrate-passenger-box', 'hidden', true);
 
-      if (res && res.isDriverSeat) {
-        modalBadge.className = 'bg-slate-700 text-sky-400 font-extrabold text-lg w-11 h-11 rounded-xl flex items-center justify-center shadow';
-        driverBanner.classList.remove('hidden');
-        document.getElementById('modal-seat-title').textContent = `Poltrona ${padded} — Reservada para Motorista`;
-        document.getElementById('seat-form').reset();
-        document.getElementById('form-seat-num').value = seatNum;
-        document.getElementById('form-name').value = res.name || 'Motorista (Equipe)';
-        document.getElementById('form-boarding').value = res.boarding || 'Garagem / Agência';
-        document.getElementById('form-dropoff').value = res.dropoff || 'Destino Final';
-        document.getElementById('form-attendant').value = appState.settings.activeAttendant;
-        document.getElementById('form-booked-at-label').textContent = '';
-        document.getElementById('btn-release-seat').classList.add('hidden');
-      } else if (res) {
-        document.getElementById('modal-seat-title').textContent = `Editar Poltrona ${padded}`;
-        document.getElementById('form-name').value = res.name || '';
-        document.getElementById('form-doc').value = res.doc || '';
-        document.getElementById('form-phone').value = res.phone || '';
-        document.getElementById('form-age-group').value = res.ageGroup || 'Adulto';
-        document.getElementById('form-passenger-age').value = res.passengerAge || '';
-        document.getElementById('form-lap-name').value = res.lapChildName || '';
-        document.getElementById('form-lap-age').value = res.lapChildAge || '';
-        document.getElementById('form-lap-doc').value = res.lapChildDoc || '';
-        document.getElementById('form-auth-status').value = res.authStatus || 'Tem autorização';
-        document.getElementById('form-auth-note').value = res.authNote || '';
-        document.getElementById('form-boarding').value = res.boarding || '';
-        document.getElementById('form-dropoff').value = res.dropoff || '';
+  const modalBadge = document.getElementById('modal-seat-badge');
+  if (modalBadge) {
+    modalBadge.className = 'bg-emerald-500 text-slate-950 font-extrabold text-lg w-11 h-11 rounded-xl flex items-center justify-center shadow';
+  }
 
-        const validStatus = (res.paymentStatus === 'Pago' || res.paymentStatus === 'Pago 50%' || res.paymentStatus === 'Pendente')
-          ? res.paymentStatus
-          : 'Pago';
-        document.getElementById('form-payment-status').value = validStatus;
-        document.getElementById('form-price').value = res.price !== undefined ? res.price : (trip.defaultPrice || '');
-        document.getElementById('form-paid-amount').value = res.paidAmount !== undefined ? res.paidAmount : '';
-        document.getElementById('form-notes').value = res.notes || '';
-        document.getElementById('form-attendant').value = res.attendant || appState.settings.activeAttendant;
-        document.getElementById('form-booked-at-label').textContent = res.bookedAt ? `em ${res.bookedAt}` : '';
-
-        if (Array.isArray(res.priorities)) {
-          res.priorities.forEach(p => {
-            const cb = document.querySelector(`input[name="priority"][value="${p}"]`);
-            if (cb) cb.checked = true;
-          });
-        }
-
-        document.getElementById('btn-release-seat').classList.remove('hidden');
-        migrateBox.classList.remove('hidden');
-        updateMigrateTripOptions();
-        if (seatNum === 3 || seatNum === 4) btnRestoreDriver.classList.remove('hidden');
-      } else {
-        document.getElementById('modal-seat-title').textContent = `Nova Reserva — Poltrona ${padded}`;
-        document.getElementById('seat-form').reset();
-        document.getElementById('form-seat-num').value = seatNum;
-        document.getElementById('form-age-group').value = 'Adulto';
-        document.getElementById('form-auth-status').value = 'Tem autorização';
-        document.getElementById('form-payment-status').value = 'Pago';
-        document.getElementById('form-price').value = trip.defaultPrice || '';
-        document.getElementById('form-paid-amount').value = trip.defaultPrice || '';
-        document.getElementById('form-attendant').value = appState.settings.activeAttendant;
-        document.getElementById('form-booked-at-label').textContent = '(Agora)';
-        document.getElementById('btn-release-seat').classList.add('hidden');
-        if (seatNum === 3 || seatNum === 4) btnRestoreDriver.classList.remove('hidden');
-      }
-
-      toggleAgeAndAuthFields();
-      updatePaymentFields();
-
-      const modal = document.getElementById('seat-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      lucide.createIcons();
-      setTimeout(() => document.getElementById('form-name').focus(), 60);
+  if (res && res.isDriverSeat) {
+    if (modalBadge) {
+      modalBadge.className = 'bg-slate-700 text-sky-400 font-extrabold text-lg w-11 h-11 rounded-xl flex items-center justify-center shadow';
     }
+    toggleCls('driver-seat-banner', 'hidden', false);
+    setText('modal-seat-title', `Poltrona ${padded} — Reservada para Motorista`);
+    const form = document.getElementById('seat-form');
+    if (form) form.reset();
+    setVal('form-seat-num', seatNum);
+    setVal('form-name', res.name || 'Motorista (Equipe)');
+    setVal('form-boarding', res.boarding || 'Garagem / Agência');
+    setVal('form-dropoff', res.dropoff || 'Destino Final');
+    setVal('form-attendant', appState.settings.activeAttendant);
+    setText('form-booked-at-label', '');
+    toggleCls('btn-release-seat', 'hidden', true);
+  } else if (res) {
+    setText('modal-seat-title', `Editar Poltrona ${padded}`);
+    setVal('form-name', res.name || '');
+    setVal('form-doc', res.doc || '');
+    setVal('form-phone', res.phone || '');
+    setVal('form-age-group', res.ageGroup || 'Adulto');
+    setVal('form-passenger-age', res.passengerAge || '');
+    setVal('form-lap-name', res.lapChildName || '');
+    setVal('form-lap-age', res.lapChildAge || '');
+    setVal('form-lap-doc', res.lapChildDoc || '');
+    setVal('form-auth-status', res.authStatus || 'Tem autorização');
+    setVal('form-auth-note', res.authNote || '');
+    setVal('form-boarding', res.boarding || '');
+    setVal('form-dropoff', res.dropoff || '');
+
+    const validStatus = (res.paymentStatus === 'Pago' || res.paymentStatus === 'Pago 50%' || res.paymentStatus === 'Pendente')
+      ? res.paymentStatus
+      : 'Pago';
+    setVal('form-payment-status', validStatus);
+    setVal('form-price', res.price !== undefined ? res.price : (trip.defaultPrice || ''));
+    setVal('form-paid-amount', res.paidAmount !== undefined ? res.paidAmount : '');
+    setVal('form-notes', res.notes || '');
+    setVal('form-attendant', res.attendant || appState.settings.activeAttendant);
+    setText('form-booked-at-label', res.bookedAt ? `em ${res.bookedAt}` : '');
+
+    if (Array.isArray(res.priorities)) {
+      res.priorities.forEach(p => {
+        const cb = document.querySelector(`input[name="priority"][value="${p}"]`);
+        if (cb) cb.checked = true;
+      });
+    }
+
+    toggleCls('btn-release-seat', 'hidden', false);
+    toggleCls('migrate-passenger-box', 'hidden', false);
+    if (typeof updateMigrateTripOptions === 'function') updateMigrateTripOptions();
+    if (seatNum === 3 || seatNum === 4) toggleCls('btn-restore-driver', 'hidden', false);
+  } else {
+    setText('modal-seat-title', `Nova Reserva — Poltrona ${padded}`);
+    const form = document.getElementById('seat-form');
+    if (form) form.reset();
+    setVal('form-seat-num', seatNum);
+    setVal('form-age-group', 'Adulto');
+    setVal('form-auth-status', 'Tem autorização');
+    setVal('form-payment-status', 'Pago');
+    setVal('form-price', trip.defaultPrice || '');
+    setVal('form-paid-amount', trip.defaultPrice || '');
+    setVal('form-attendant', appState.settings.activeAttendant);
+    setText('form-booked-at-label', '(Agora)');
+    toggleCls('btn-release-seat', 'hidden', true);
+    if (seatNum === 3 || seatNum === 4) toggleCls('btn-restore-driver', 'hidden', false);
+  }
+
+  if (typeof toggleAgeAndAuthFields === 'function') toggleAgeAndAuthFields();
+  if (typeof updatePaymentFields === 'function') updatePaymentFields();
+
+  const modal = document.getElementById('seat-modal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+  if (window.lucide) lucide.createIcons();
+  setTimeout(() => {
+    const nameInput = document.getElementById('form-name');
+    if (nameInput) nameInput.focus();
+  }, 60);
+}
 
     function convertDriverSeatToPassenger() {
       const seatNum = Number(document.getElementById('form-seat-num').value);
