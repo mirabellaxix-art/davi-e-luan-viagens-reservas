@@ -696,7 +696,7 @@ const SUPABASE_ROW_ID = "principal";
 
     async function syncFromSupabase(silent = true) {
       try {
-        const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=dados,updated_at`;
+        const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=dados,atualizado_em`;
         const resp = await fetch(url, {
           method: "GET",
           headers: {
@@ -740,7 +740,7 @@ const SUPABASE_ROW_ID = "principal";
         const payload = [{
           id: SUPABASE_ROW_ID,
           dados: appState,
-          updated_at: new Date().toISOString()
+          atualizado_em: new Date().toISOString()
         }];
         const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?on_conflict=id`;
         const resp = await fetch(url, {
