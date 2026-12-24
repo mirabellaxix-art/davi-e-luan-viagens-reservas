@@ -1710,6 +1710,7 @@ function openSeatModal(seatNum, posLabel) {
         name: document.getElementById('form-name').value.trim(),
         doc: document.getElementById('form-doc').value.trim(),
         phone: document.getElementById('form-phone').value.trim(),
+        groupCode: (document.getElementById('form-group-code')?.value || '').trim().toUpperCase(),
         ageGroup,
         passengerAge: document.getElementById('form-passenger-age').value.trim(),
         lapChildName: hasLapChild ? document.getElementById('form-lap-name').value.trim() : '',
