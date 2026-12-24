@@ -767,7 +767,8 @@ if (statusPagamento === 'pago') {
   situacaoPagamento = '*Pagamento pendente — envie o comprovante de pelo menos 50% abaixo.*';
 }
 
-const msg = `Olá *${passageiro}*! Segue a confirmação da sua reserva na *${agencia}*:\n\n` +
+const msg = const msg =
+  `Olá *${passageiro}*! Segue a confirmação da sua reserva na *${agencia}*:\n\n` +
   `🚌 *Viagem:* ${viagem}\n` +
   `💺 *Poltrona:* ${poltrona}\n` +
   `📅 *Data:* ${data} às ${hora} (chegar 30 minutos antes)\n` +
@@ -781,8 +782,7 @@ const msg = `Olá *${passageiro}*! Segue a confirmação da sua reserva na *${ag
   `Confira a sua situação:\n${situacaoPagamento}\n\n` +
   `🧳 *Bagagem:* Cada passageiro tem direito a 2 malas médias.\n` +
   `🔄 *Desistência:* Em caso de imprevisto, pedimos a gentileza de nos avisar com antecedência.\n\n` +
-  `Qualquer dúvida, estou à disposição! 
-  🙋 *Atendente:* ${atendente}`;
+  `Qualquer dúvida, estou à disposição! 🙋 *Atendente:* ${atendente}`;
 
     function buildDefaultDriverSeats() {
       return {
