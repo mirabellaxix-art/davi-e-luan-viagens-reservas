@@ -705,7 +705,7 @@ const SUPABASE_ROW_ID = "principal";
         }
       };
     
-
+    }
     async function syncFromSupabase(silent = true) {
       try {
         const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=dados,atualizado_em`;
@@ -767,7 +767,7 @@ const SUPABASE_ROW_ID = "principal";
       } catch (err) {
         console.warn("Erro ao enviar para Supabase:", err.message);
       }
-
+    }
 function generateGroupCode() {
   const num = Math.floor(1000 + Math.random() * 9000);
   return `GRP-${num}`;
@@ -2132,9 +2132,9 @@ doc.setTextColor(0, 0, 0);
         }
         doc.setTextColor(15, 23, 42);
       }
-const members = getGroupMembers(trip.reservations, seatNumber);
+const members = getGroupMembers(trip.reservations, seatNum);
 const companions = members
-  .filter(m => String(m.seat) !== String(seatNumber))
+  .filter(m => String(m.seat) !== String(seatNum))
   .map(m => `${m.seat} (${m.name || 'Sem nome'})`)
   .join(', ');
 
