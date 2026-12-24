@@ -767,10 +767,6 @@ const SUPABASE_ROW_ID = "principal";
       } catch (err) {
         console.warn("Erro ao enviar para Supabase:", err.message);
       }
-    }
-} catch (err) {
-      console.warn("Erro ao enviar para Supabase:", err.message);
-    }
 
 function generateGroupCode() {
   const num = Math.floor(1000 + Math.random() * 9000);
