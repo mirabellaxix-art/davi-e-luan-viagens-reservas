@@ -768,6 +768,33 @@ const SUPABASE_ROW_ID = "principal";
         console.warn("Erro ao enviar para Supabase:", err.message);
       }
     }
+} catch (err) {
+      console.warn("Erro ao enviar para Supabase:", err.message);
+    }
+
+function generateGroupCode() {
+  const num = Math.floor(1000 + Math.random() * 9000);
+  return `GRP-${num}`;
+}
+
+function getGroupMembers(reservationsObj, seatNumber) {
+  const entries = Object.entries(reservationsObj || {});
+  const current = reservationsObj?.[seatNumber];
+  if (!current) return [];
+  if (current.groupCode) {
+    return entries
+      .filter(([, r]) => r && r.groupCode === current.groupCode)
+      .map(([seat, r]) => ({ seat, ...r }));
+  }
+  return [{ seat: seatNumber, ...current }];
+}
+
+function getGroupBadge(members) {
+  const count = members.length;
+  if (count <= 1) return { label: 'Sozinho', isGroup: false };
+  if (count === 2) return { label: 'Dupla (2)', isGroup: true };
+  return { label: `Grupo (${count})`, isGroup: true };
+}
 
 const DEFAULT_WA_TEMPLATE = [
   'Olá *{passageiro}*! Segue a confirmação da sua reserva na *{agencia}*:',
