@@ -2144,10 +2144,13 @@ if (companions) {
   doc.setFont('helvetica', 'normal');
   doc.text(doc.splitTextToSize(companions, 88)[0], 42, y + 36);
 }
-      y += 20;
-      doc.setFontSize(7.5);
-      doc.setTextColor(100, 116, 139);
-      doc.text('Apresente este comprovante no embarque. Documento oficial com foto obrigatório.', 10, Math.min(y, 192));
+    doc.setFontSize(7.5);
+doc.setTextColor(100, 116, 139);
+doc.text(
+  'Apresente este comprovante no embarque. Documento oficial com foto obrigatório.',
+  10,
+  196
+);
 
       window.open(doc.output('bloburl'), '_blank');
       showToast(`Bilhete da poltrona ${paddedSeat} aberto em PDF!`, 'success');
