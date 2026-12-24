@@ -2136,7 +2136,18 @@ doc.setTextColor(0, 0, 0);
         }
         doc.setTextColor(15, 23, 42);
       }
+const members = getGroupMembers(trip.reservations, seatNumber);
+const companions = members
+  .filter(m => String(m.seat) !== String(seatNumber))
+  .map(m => `${m.seat} (${m.name || 'Sem nome'})`)
+  .join(', ');
 
+if (companions) {
+  doc.setFont('helvetica', 'bold');
+  doc.text('Acompanhantes:', 14, y + 36);
+  doc.setFont('helvetica', 'normal');
+  doc.text(doc.splitTextToSize(companions, 88)[0], 42, y + 36);
+}
       y += 20;
       doc.setFontSize(7.5);
       doc.setTextColor(100, 116, 139);
