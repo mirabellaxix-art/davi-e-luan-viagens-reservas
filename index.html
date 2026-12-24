@@ -2045,9 +2045,11 @@ function openSeatModal(seatNum, posLabel) {
       doc.setFontSize(9.5);
       doc.text('DADOS DO PASSAGEIRO', 10, y);
       y += 5;
-
-      doc.roundedRect(10, y, 128, 38, 2, 2, 'FD');
-      doc.setFontSize(8.5);
+doc.setFillColor(255, 255, 255); 
+doc.setDrawColor(0, 0, 0);       
+doc.roundedRect(10, y, 128, 38, 2, 2, 'FD');
+doc.setTextColor(0, 0, 0);       
+      
 
       doc.setFont('helvetica', 'bold');
       doc.text('Passageiro:', 14, y + 6);
