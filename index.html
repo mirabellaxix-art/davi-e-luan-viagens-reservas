@@ -757,23 +757,14 @@ const SUPABASE_ROW_ID = "principal";
       }
     }
 
-    let situacaoPagamento = '';
-if (statusPagamento === 'pago') {
-  situacaoPagamento = '*Pagamento confirmado (valor integral).*';
-} else if (statusPagamento === '50%') {
-  situacaoPagamento = '*50% pago — envie o comprovante do restante abaixo.*';
-} else {
-  situacaoPagamento = '*Pagamento pendente — envie o comprovante de pelo menos 50% abaixo.*';
-}
-
-const msg = [
-  `Olá *${passageiro}*! Segue a confirmação da sua reserva na *${agencia}*:`,
+const DEFAULT_WA_TEMPLATE = [
+  'Olá *{passageiro}*! Segue a confirmação da sua reserva na *{agencia}*:',
   '',
-  `🚌 *Viagem:* ${viagem}`,
-  `💺 *Poltrona:* ${poltrona}`,
-  `📅 *Data:* ${data} às ${hora} (chegar 30 minutos antes)`,
-  `📍 *Embarque:* ${embarque}`,
-  `🏁 *Destino:* ${destino}`,
+  '🚌 *Viagem:* {viagem}',
+  '💺 *Poltrona:* {poltrona}',
+  '📅 *Data:* {data} às {hora} (chegar 30 minutos antes)',
+  '📍 *Embarque:* {embarque}',
+  '🏁 *Destino:* {destino}',
   '⚠️ Obs.: O horário está sujeito a alterações.',
   '',
   '💳 *Pagamento e Garantia da Vaga:*',
@@ -782,12 +773,12 @@ const msg = [
   '- Demais cidades de MG: R$ 450 (50%: R$ 225)',
   '',
   'Confira a sua situação:',
-  situacaoPagamento,
+  '*{situacaoPagamento}*',
   '',
   '🧳 *Bagagem:* Cada passageiro tem direito a 2 malas médias.',
   '🔄 *Desistência:* Em caso de imprevisto, pedimos a gentileza de nos avisar com antecedência.',
   '',
-  `Qualquer dúvida, estou à disposição! 🙋 *Atendente:* ${atendente}`
+  'Qualquer dúvida, estou à disposição! 🙋 *Atendente:* {atendente}'
 ].join('\n');
 
     function buildDefaultDriverSeats() {
