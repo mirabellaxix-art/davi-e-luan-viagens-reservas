@@ -758,17 +758,31 @@ const SUPABASE_ROW_ID = "principal";
     }
 
     const DEFAULT_WA_TEMPLATE =
-`Olá *{passageiro}*! Segue a confirmação da sua reserva na *{agencia}*:
+let situacaoPagamento = '';
+if (statusPagamento === 'pago') {
+  situacaoPagamento = '*Pagamento confirmado (valor integral).*';
+} else if (statusPagamento === '50%') {
+  situacaoPagamento = '*50% pago — envie o comprovante do restante abaixo.*';
+} else {
+  situacaoPagamento = '*Pagamento pendente — envie o comprovante de pelo menos 50% abaixo.*';
+}
 
-🚌 *Viagem:* {viagem}
-📅 *Data:* {data} às {hora}
-💺 *Poltrona:* {poltrona}
-📍 *Embarque:* {embarque}
-🏁 *Destino:* {destino}
-💳 *Pagamento:* {pagamento}
-🙋 *Atendente:* {atendente}
-
-Qualquer dúvida, estamos à disposição!`;
+const msg = `Olá *${passageiro}*! Segue a confirmação da sua reserva na *${agencia}*:\n\n` +
+  `🚌 *Viagem:* ${viagem}\n` +
+  `💺 *Poltrona:* ${poltrona}\n` +
+  `📅 *Data:* ${data} às ${hora} (chegar 30 minutos antes)\n` +
+  `📍 *Embarque:* ${embarque}\n` +
+  `🏁 *Destino:* ${destino}\n` +
+  `⚠️ Obs.: O horário está sujeito a alterações.\n\n` +
+  `💳 *Pagamento e Garantia da Vaga:*\n` +
+  `A vaga só é garantida mediante o pagamento mínimo de 50% do valor:\n` +
+  `- Saída de SP ou Perdizes (MG): R$ 500 (50%: R$ 250)\n` +
+  `- Demais cidades de MG: R$ 450 (50%: R$ 225)\n\n` +
+  `Confira a sua situação:\n${situacaoPagamento}\n\n` +
+  `🧳 *Bagagem:* Cada passageiro tem direito a 2 malas médias.\n` +
+  `🔄 *Desistência:* Em caso de imprevisto, pedimos a gentileza de nos avisar com antecedência.\n\n` +
+  `Qualquer dúvida, estou à disposição! 
+  🙋 *Atendente:* ${atendente}`;
 
     function buildDefaultDriverSeats() {
       return {
