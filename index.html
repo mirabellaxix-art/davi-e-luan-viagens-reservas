@@ -757,8 +757,7 @@ const SUPABASE_ROW_ID = "principal";
       }
     }
 
-    const DEFAULT_WA_TEMPLATE =
-let situacaoPagamento = '';
+    let situacaoPagamento = '';
 if (statusPagamento === 'pago') {
   situacaoPagamento = '*Pagamento confirmado (valor integral).*';
 } else if (statusPagamento === '50%') {
@@ -767,22 +766,29 @@ if (statusPagamento === 'pago') {
   situacaoPagamento = '*Pagamento pendente — envie o comprovante de pelo menos 50% abaixo.*';
 }
 
-const msg = const msg =
-  `Olá *${passageiro}*! Segue a confirmação da sua reserva na *${agencia}*:\n\n` +
-  `🚌 *Viagem:* ${viagem}\n` +
-  `💺 *Poltrona:* ${poltrona}\n` +
-  `📅 *Data:* ${data} às ${hora} (chegar 30 minutos antes)\n` +
-  `📍 *Embarque:* ${embarque}\n` +
-  `🏁 *Destino:* ${destino}\n` +
-  `⚠️ Obs.: O horário está sujeito a alterações.\n\n` +
-  `💳 *Pagamento e Garantia da Vaga:*\n` +
-  `A vaga só é garantida mediante o pagamento mínimo de 50% do valor:\n` +
-  `- Saída de SP ou Perdizes (MG): R$ 500 (50%: R$ 250)\n` +
-  `- Demais cidades de MG: R$ 450 (50%: R$ 225)\n\n` +
-  `Confira a sua situação:\n${situacaoPagamento}\n\n` +
-  `🧳 *Bagagem:* Cada passageiro tem direito a 2 malas médias.\n` +
-  `🔄 *Desistência:* Em caso de imprevisto, pedimos a gentileza de nos avisar com antecedência.\n\n` +
-  `Qualquer dúvida, estou à disposição! 🙋 *Atendente:* ${atendente}`;
+const msg = [
+  `Olá *${passageiro}*! Segue a confirmação da sua reserva na *${agencia}*:`,
+  '',
+  `🚌 *Viagem:* ${viagem}`,
+  `💺 *Poltrona:* ${poltrona}`,
+  `📅 *Data:* ${data} às ${hora} (chegar 30 minutos antes)`,
+  `📍 *Embarque:* ${embarque}`,
+  `🏁 *Destino:* ${destino}`,
+  '⚠️ Obs.: O horário está sujeito a alterações.',
+  '',
+  '💳 *Pagamento e Garantia da Vaga:*',
+  'A vaga só é garantida mediante o pagamento mínimo de 50% do valor:',
+  '- Saída de SP ou Perdizes (MG): R$ 500 (50%: R$ 250)',
+  '- Demais cidades de MG: R$ 450 (50%: R$ 225)',
+  '',
+  'Confira a sua situação:',
+  situacaoPagamento,
+  '',
+  '🧳 *Bagagem:* Cada passageiro tem direito a 2 malas médias.',
+  '🔄 *Desistência:* Em caso de imprevisto, pedimos a gentileza de nos avisar com antecedência.',
+  '',
+  `Qualquer dúvida, estou à disposição! 🙋 *Atendente:* ${atendente}`
+].join('\n');
 
     function buildDefaultDriverSeats() {
       return {
