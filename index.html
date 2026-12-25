@@ -1601,7 +1601,8 @@ populateBoardingDropoffOptions(existingRes?.boarding, existingRes?.dropoff);
     setVal('form-auth-note', res.authNote || '');
     setVal('form-boarding', res.boarding || '');
     setVal('form-dropoff', res.dropoff || '');
-
+setVal('form-boarding-time', res.boardingTime || '');
+    
     const validStatus = (res.paymentStatus === 'Pago' || res.paymentStatus === 'Pago 50%' || res.paymentStatus === 'Pendente')
       ? res.paymentStatus
       : 'Pago';
@@ -1629,7 +1630,7 @@ populateBoardingDropoffOptions(existingRes?.boarding, existingRes?.dropoff);
     if (form) form.reset();
     setVal('form-seat-num', seatNum);
     setVal('form-age-group', 'Adulto');
-    setVal('form-boarding-time', res.boardingTime || '');
+    setVal('form-boarding-time', '');
     setVal('form-auth-status', 'Tem autorização');
     setVal('form-payment-status', 'Pago');
     setVal('form-price', trip.defaultPrice || '');
