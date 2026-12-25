@@ -57,38 +57,29 @@
     @media print {
       .no-print { display: none !important; }
       body { background: #fff; }
-    }
-   #seat-modal.flex {
-      align-items: center !important;
-      justify-content: center !important;
-      overflow: hidden !important;
-    }
-    #seat-modal.flex > div {
-      width: min(42rem, calc(100vw - 1.5rem)) !important;
-      height: calc(100dvh - 1.5rem) !important;
-      max-height: calc(100dvh - 1.5rem) !important;
-      display: flex !important;
-      flex-direction: column !important;
-      overflow: hidden !important;
-      background-color: #ffffff !important;
+    }#seat-modal.flex > div {
+      max-height: calc(100dvh - 1.5rem);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
     #seat-modal.flex #seat-form {
-      flex: 1 1 0% !important;
-      min-height: 0 !important;
-      height: 100% !important;
-      display: flex !important;
-      flex-direction: column !important;
-      overflow: hidden !important;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
-#seat-modal.flex #seat-form > div:first-child {
-  flex: 1 1 0% !important;
-  min-height: 0 !important;
-  overflow-y: auto !important;
-}
-#seat-modal.flex #seat-form > div:last-child {
-  flex-shrink: 0 !important;
-  background-color: #ffffff !important;
-}
+    #seat-modal.flex #seat-form .seat-form-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 1rem 1.25rem;
+    }
+    #seat-modal.flex #seat-form .seat-form-footer {
+      flex-shrink: 0;
+      background-color: #ffffff;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
