@@ -2190,18 +2190,6 @@ function formatPaymentTag(res) {
 
   return { text: '', type: 'unpaid' };
 }
-
-  if (
-    status.includes('parcial') ||
-    status.includes('50') ||
-    (paid > 0 && remaining > 0)
-  ) {
-    const valStr = remaining.toLocaleString('pt-BR', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
-    return { text: `Cobrar ${valStr}`, type: 'partial' };
-  }
     
 function printBoardingListByState(stateFilter = 'ALL') {
   const trip = getActiveTrip();
