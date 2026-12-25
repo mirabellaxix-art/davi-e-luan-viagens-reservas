@@ -1733,26 +1733,63 @@ function openSeatModal(seatNum, posLabel) {
     }
 
     function persistSeatForm() {
-      const name = document.getElementById('form-name').value.trim();
-      const boarding = document.getElementById('form-boarding').value.trim();
-      const dropoff = document.getElementById('form-dropoff').value.trim();
+  const name = document.getElementById('form-name').value.trim();
+  const boarding = document.getElementById('form-boarding').value.trim();
+  const dropoff = document.getElementById('form-dropoff').value.trim();
 
-      if (!name || !boarding || !dropoff) {
-        showToast('Preencha Nome, Embarque e Destino.', 'error');
-        return null;
-      }
+  if (!name || !boarding || !dropoff) {
+    showToast('Preencha Nome, Embarque e Destino.', 'error');
+    return null;
+  }
 
-      const trip = getActiveTrip();
-      const data = collectSeatFormData();
-      if (!trip.reservations) trip.reservations = {};
-      trip.reservations[data.seat] = data;
+  const trip = getActiveTrip();
+  const data = collectSeatFormData();
+  const dup = findDuplicatePassenger(trip, data);
 
-      appState.settings.activeAttendant = data.attendant;
-      saveState();
-      applySettingsToUI();
-      renderAll();
-      return data;
+  if (dup) {
+    const dupSeat = String(dup.seat).padStart(2, '0');
+    const dupAtt = dup.attendant || 'outro atendente';
+
+    // Se já existe o mesmo documento (RG/CPF) preenchido, bloqueia de vez
+    if (dup.matchType === 'doc') {
+      showToast(
+        `Bloqueado: RG/CPF já lançado na poltrona ${dupSeat} (${dup.name}) por ${dupAtt}.`,
+        'error'
+      );
+      return null;
     }
+
+    // Se bateu só Nome ou Telefone, pede confirmação antes de gravar
+    if (!window.__skipDupCheckOnce) {
+      openConfirmModal(
+        'Possível passageiro duplicado',
+        `<strong>${escapeHtml(dup.name)}</strong> já está na <strong>poltrona ${dupSeat}</strong> (lançado por <strong>${escapeHtml(dupAtt)}</strong>). Deseja marcar mesmo assim na poltrona <strong>${String(data.seat).padStart(2, '0')}</strong>?`,
+        () => {
+          window.__skipDupCheckOnce = true;
+          const saved = persistSeatForm();
+          window.__skipDupCheckOnce = false;
+          if (saved) {
+            closeSeatModal();
+            showToast(
+              `Poltrona ${String(saved.seat).padStart(2, '0')} salva por ${saved.attendant}!`,
+              'success'
+            );
+          }
+        }
+      );
+      return null;
+    }
+  }
+
+  if (!trip.reservations) trip.reservations = {};
+  trip.reservations[data.seat] = data;
+
+  appState.settings.activeAttendant = data.attendant;
+  saveState();
+  applySettingsToUI();
+  renderAll();
+  return data;
+}
 
     function saveSeatReservation(event) {
       event.preventDefault();
