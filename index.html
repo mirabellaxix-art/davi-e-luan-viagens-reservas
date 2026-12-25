@@ -2143,21 +2143,53 @@ function getNormalizedBoardingList(trip, stateFilter = 'ALL') {
 }
 
 function formatPaymentTag(res) {
-  const status = normalizeText(res.paymentStatus || res.status || '');
-  const total = Number(res.price || res.totalValue || res.value || 0);
+  const status = normalizeText(res.paymentStatus || res.status || res.payment || '');
+  const total = Number(res.price ?? res.totalValue ?? res.value ?? 0);
   const paid = Number(res.paidAmount ?? res.amountPaid ?? 0);
-  const remaining = Number(
-    res.remainingAmount ?? res.pendingAmount ?? (total > 0 ? Math.max(0, total - paid) : 0)
-  );
+  const explicitRemaining = res.remainingAmount ?? res.pendingAmount;
 
-  if (
+  const remaining =
+    explicitRemaining !== undefined && explicitRemaining !== null && explicitRemaining !== ''
+      ? Math.max(0, Number(explicitRemaining))
+      : total > 0
+      ? Math.max(0, total - paid)
+      : 0;
+
+  const isExplicitPartial =
+    status.includes('parcial') ||
+    status.includes('50') ||
+    status.includes('sinal') ||
+    status.includes('metade') ||
+    res.isPartial === true;
+
+  // 1. Se há saldo restante positivo ou status parcial explícito, nunca marcar como "Pg"
+  if (remaining > 0.01 || isExplicitPartial) {
+    const amountToCharge =
+      remaining > 0.01 ? remaining : total > 0 ? total / 2 : 0;
+
+    if (amountToCharge > 0) {
+      const valStr = amountToCharge.toLocaleString('pt-BR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      return { text: `Cobrar ${valStr}`, type: 'partial' };
+    }
+    return { text: 'Cobrar', type: 'partial' };
+  }
+
+  // 2. Só marca "Pg" se realmente estiver quitado
+  const isExplicitPaid =
     status.includes('pago') ||
     status === 'pg' ||
-    res.isPaid === true ||
-    (total > 0 && paid >= total)
-  ) {
+    status.includes('quitad') ||
+    res.isPaid === true;
+
+  if (isExplicitPaid || (total > 0 && paid >= total)) {
     return { text: 'Pg', type: 'paid' };
   }
+
+  return { text: '', type: 'unpaid' };
+}
 
   if (
     status.includes('parcial') ||
