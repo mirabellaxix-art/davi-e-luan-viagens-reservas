@@ -2249,13 +2249,6 @@ function printBoardingListByState(stateFilter = 'ALL') {
         .join('')
     : '<p style="color:#64748b;">Nenhum passageiro encontrado para este filtro.</p>';
 
-  const freeSeatsHtml = freeSeats.length
-    ? `<div class="free-seats">
-        <div class="free-title">Poltronas Livres</div>
-        <div class="free-list">${freeSeats.map(n => `P. ${n}`).join(' - ')}</div>
-      </div>`
-    : '<div class="free-seats"><div class="free-title">Ônibus lotado (0 poltronas livres)</div></div>';
-
  const compactFreeSeats = (() => {
     if (!freeSeats.length) return '';
     const ranges = [];
