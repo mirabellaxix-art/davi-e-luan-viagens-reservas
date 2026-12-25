@@ -2500,7 +2500,7 @@ function printBoardingListByState(stateFilter = 'ALL') {
         .replace(/\{poltrona\}/g, String(res.seat).padStart(2, '0'))
         .replace(/\{viagem\}/g, trip.route)
         .replace(/\{data\}/g, formatDateBR(trip.date))
-        .replace(/\{hora\}/g, trip.time)
+       .replace(/\{hora\}/g, res.boardingTime || trip.time)
         .replace(/\{embarque\}/g, res.boarding)
         .replace(/\{destino\}/g, res.dropoff)
         .replace(/\{pagamento\}/g, getPaymentLabel(res))
