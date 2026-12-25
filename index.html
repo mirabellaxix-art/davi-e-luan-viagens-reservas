@@ -57,7 +57,9 @@
     @media print {
       .no-print { display: none !important; }
       body { background: #fff; }
-    }#seat-modal.flex > div {
+    }
+
+    #seat-modal.flex > div {
       max-height: calc(100dvh - 1.5rem);
       display: flex;
       flex-direction: column;
@@ -94,22 +96,22 @@
           <i data-lucide="bus" class="w-6 h-6 stroke-[2.2]"></i>
         </div>
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <h1 id="header-agency-name" class="text-base sm:text-xl font-bold tracking-tight leading-tight">
               Davi e Luan Viagens e Turismo
             </h1>
-            <button onclick="openSettingsModal()" title="Configurações da Agência e Atendentes" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition cursor-pointer">
+            <button type="button" onclick="openSettingsModal()" title="Configurações da Agência e Atendentes" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition cursor-pointer">
               <i data-lucide="settings" class="w-4 h-4"></i>
             </button>
-            <button type="button" onclick="openPassengerSearchModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-medium">
-  Buscar cliente
-</button>
-            <button type="button" onclick="printBoardingListByState('BA')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-white text-xs font-bold hover:bg-amber-600">
-  Embarques BA
-</button>
-<button type="button" onclick="printBoardingListByState('SP_MG')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">
-  Embarques SP e MG
-</button>
+            <button type="button" onclick="openPassengerSearchModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-medium cursor-pointer">
+              Buscar cliente
+            </button>
+            <button type="button" onclick="printBoardingListByState('BA')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 cursor-pointer">
+              Embarques BA
+            </button>
+            <button type="button" onclick="printBoardingListByState('SP_MG')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer">
+              Embarques SP e MG
+            </button>
           </div>
           <p class="text-xs text-slate-400">
             Controle Interno de Passagens, Poltronas e Bilhetagem
@@ -126,12 +128,12 @@
           <select id="active-attendant-select" onchange="changeActiveAttendant(this.value)" class="bg-slate-900 text-white font-bold text-xs sm:text-sm rounded-lg px-2.5 py-1 border border-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"></select>
         </div>
 
-        <button onclick="openTripModal(false)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow transition cursor-pointer">
+        <button type="button" onclick="openTripModal(false)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow transition cursor-pointer">
           <i data-lucide="plus-circle" class="w-4 h-4"></i>
           <span>Nova Viagem</span>
         </button>
 
-        <button onclick="exportBackupJSON()" title="Salvar cópia de segurança (.json) no computador" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm px-3 py-2 rounded-xl flex items-center gap-1.5 border border-slate-700 transition cursor-pointer">
+        <button type="button" onclick="exportBackupJSON()" title="Salvar cópia de segurança (.json) no computador" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm px-3 py-2 rounded-xl flex items-center gap-1.5 border border-slate-700 transition cursor-pointer">
           <i data-lucide="download" class="w-4 h-4 text-sky-400"></i>
           <span class="hidden md:inline">Backup</span>
         </button>
@@ -183,10 +185,10 @@
           </label>
           <div class="flex items-center gap-2 flex-1 max-w-2xl">
             <select id="trip-selector" onchange="selectTrip(this.value)" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
-            <button onclick="openTripModal(true)" title="Editar viagem atual" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl border border-slate-300 transition cursor-pointer" aria-label="Editar viagem">
+            <button type="button" onclick="openTripModal(true)" title="Editar viagem atual" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl border border-slate-300 transition cursor-pointer" aria-label="Editar viagem">
               <i data-lucide="pencil" class="w-4 h-4"></i>
             </button>
-            <button onclick="confirmDeleteTrip()" title="Excluir viagem atual" class="p-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl border border-rose-200 transition cursor-pointer" aria-label="Excluir viagem">
+            <button type="button" onclick="confirmDeleteTrip()" title="Excluir viagem atual" class="p-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl border border-rose-200 transition cursor-pointer" aria-label="Excluir viagem">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
           </div>
@@ -201,7 +203,7 @@
               <option value="name">Por Ordem Alfabética</option>
             </select>
           </div>
-          <button onclick="generateManifestPDF()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-sm transition cursor-pointer">
+          <button type="button" onclick="generateManifestPDF()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-sm transition cursor-pointer">
             <i data-lucide="file-text" class="w-4 h-4"></i>
             <span>Abrir Lista em PDF</span>
           </button>
@@ -304,259 +306,263 @@
       </div>
 
       <div class="flex flex-wrap gap-1.5 mb-4">
-        <button onclick="setListFilter('all')" id="filter-all" class="filter-btn active text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-800 text-white cursor-pointer">Todos</button>
-        <button onclick="setListFilter('half_paid')" id="filter-half_paid" class="filter-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Pago 50%</button>
-        <button onclick="setListFilter('pending')" id="filter-pending" class="filter-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Pendente</button>
-        <button onclick="setListFilter('auth_pending')" id="filter-auth_pending" class="filter-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">⚠ Aguard. Autorização</button>
-        <button onclick="setListFilter('priority')" id="filter-priority" class="filter-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Prioridades</button>
-        <button onclick="setListFilter('lap')" id="filter-lap" class="filter-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Criança Colo</button>
+        <button type="button" onclick="setListFilter('all')" id="filter-all" class="filter-btn active text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-800 text-white cursor-pointer">Todos</button>
+        <button type="button" onclick="setListFilter('half_paid')" id="filter-half_paid" class="filter-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Pago 50%</button>
+        <button type="button" onclick="setListFilter('pending')" id="filter-pending" class="filter-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Pendente</button>
+        <button type="button" onclick="setListFilter('auth_pending')" id="filter-auth_pending" class="filter-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">⚠ Aguard. Autorização</button>
+        <button type="button" onclick="setListFilter('priority')" id="filter-priority" class="filter-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Prioridades</button>
+        <button type="button" onclick="setListFilter('lap')" id="filter-lap" class="filter-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Criança Colo</button>
       </div>
 
       <div id="passenger-list-container" class="space-y-2.5 max-h-[640px] overflow-y-auto pr-1"></div>
     </div>
   </main>
+
   <!-- ===================================================================== -->
-  <!-- MODAL 1: RESERVA / EDIÇÃO / MIGRAÇÃO DE POLTRONA                    -->
+  <!-- MODAL 1: RESERVA / EDIÇÃO / MIGRAÇÃO DE POLTRONA                      -->
   <!-- ===================================================================== -->
   <div id="seat-modal" class="fixed inset-0 z-40 hidden items-start sm:items-center justify-center bg-slate-950/60 backdrop-blur-xs p-3 sm:p-4">
     <div class="bg-white w-full max-w-2xl min-w-0 max-h-[calc(100dvh-1.5rem)] flex flex-col overflow-hidden rounded-2xl shadow-2xl">
-      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
           <span id="modal-seat-badge" class="bg-emerald-500 text-slate-950 font-extrabold text-lg w-11 h-11 rounded-xl flex items-center justify-center shadow">
-  <span id="modal-seat-number">01</span>
+            <span id="modal-seat-number">01</span>
           </span>
           <div>
             <h3 id="modal-seat-title" class="text-base sm:text-lg font-bold">Poltrona 01</h3>
             <p id="modal-seat-position" class="text-xs text-slate-400">Posição: Janela Esquerda</p>
           </div>
         </div>
-        <button onclick="closeSeatModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition cursor-pointer">
+        <button type="button" onclick="closeSeatModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <form id="seat-form" class="flex flex-col flex-1 min-h-0 overflow-x-hidden min-w-0">
+      <form id="seat-form" onsubmit="saveSeatReservation(event)" class="flex flex-col flex-1 min-h-0 overflow-x-hidden min-w-0">
         <input type="hidden" id="form-seat-num" />
-<div class="flex-1 overflow-y-auto overflow-x-hidden min-w-0 space-y-4 pr-1 p-4 sm:p-5">
-        <div id="driver-seat-banner" class="hidden bg-slate-800 text-white border border-slate-700 rounded-xl p-4 space-y-3">
-          <div class="flex items-start gap-3">
-            <div class="bg-sky-500/20 text-sky-400 p-2 rounded-lg shrink-0">
-              <i data-lucide="shield-check" class="w-5 h-5"></i>
-            </div>
-            <div class="text-xs leading-relaxed">
-              <p class="font-bold text-sm text-sky-300">Poltrona Reservada para Motorista / Equipe</p>
-              <p class="text-slate-300 mt-0.5">
-                Por padrão, as poltronas <strong>03 e 04</strong> ficam bloqueadas para os motoristas. Caso precise vender esta poltrona para um passageiro nesta viagem, clique no botão abaixo.
-              </p>
-            </div>
-          </div>
-          <div class="flex justify-end">
-            <button type="button" onclick="convertDriverSeatToPassenger()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-lg transition cursor-pointer">
-              Liberar / Reservar para Passageiro
-            </button>
-          </div>
-        </div>
 
-        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="flex items-center gap-2 text-emerald-900 text-xs font-semibold">
-            <i data-lucide="user-check" class="w-4 h-4 text-emerald-700 shrink-0"></i>
-            <span>Atendente responsável por este lançamento:</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <select id="form-attendant" class="bg-white border border-emerald-300 text-slate-900 font-bold text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
-            <span id="form-booked-at-label" class="text-[11px] text-emerald-700 font-medium"></span>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">1. Dados do Passageiro</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-bold text-slate-700 mb-1">Nome Completo do Passageiro *</label>
-              <input type="text" id="form-name" required placeholder="Ex: Maria Clara de Souza" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <div class="seat-form-body flex-1 overflow-y-auto overflow-x-hidden min-w-0 space-y-4">
+          <div id="driver-seat-banner" class="hidden bg-slate-800 text-white border border-slate-700 rounded-xl p-4 space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="bg-sky-500/20 text-sky-400 p-2 rounded-lg shrink-0">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div class="text-xs leading-relaxed">
+                <p class="font-bold text-sm text-sky-300">Poltrona Reservada para Motorista / Equipe</p>
+                <p class="text-slate-300 mt-0.5">
+                  Por padrão, as poltronas <strong>03 e 04</strong> ficam bloqueadas para os motoristas. Caso precise vender esta poltrona para um passageiro nesta viagem, clique no botão abaixo.
+                </p>
+              </div>
             </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">RG / CPF</label>
-              <input type="text" id="form-doc" placeholder="Ex: 12.345.678-9" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Telefone / WhatsApp</label>
-              <input type="text" id="form-phone" placeholder="Ex: (74) 99999-9999" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-          </div>
-        </div>
-<div>
-  <label class="block text-xs font-bold text-slate-700 mb-1">
-    Código de Grupo (opcional — para duplas/famílias)
-  </label>
-  <div class="flex gap-2">
-    <input type="text" id="form-group-code" placeholder="Ex: GRP-1042"
-      class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg uppercase">
-    <button type="button" onclick="document.getElementById('form-group-code').value = generateGroupCode()"
-      class="px-3 py-2 text-xs font-bold bg-emerald-600 text-white rounded-lg whitespace-nowrap">
-      Gerar
-    </button>
-  </div>
-</div>
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3.5">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-            <i data-lucide="baby" class="w-4 h-4 text-pink-600"></i>
-            <span>2. Faixa Etária, Criança de Colo e Autorização de Menor</span>
-          </h4>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Faixa Etária</label>
-              <select id="form-age-group" onchange="toggleAgeAndAuthFields()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                <option value="Adulto">Adulto</option>
-                <option value="Idoso (60+)">Idoso (60+)</option>
-                <option value="Adolescente">Adolescente (12 a 17 anos)</option>
-                <option value="Criança (Poltrona)">Criança com poltrona própria</option>
-                <option value="Adulto + Criança de Colo">Adulto + Criança de Colo (até 5 anos)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Idade do Passageiro (opcional)</label>
-              <input type="text" id="form-passenger-age" placeholder="Ex: 34 anos ou 15 anos" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <div class="flex justify-end">
+              <button type="button" onclick="convertDriverSeatToPassenger()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-lg transition cursor-pointer">
+                Liberar / Reservar para Passageiro
+              </button>
             </div>
           </div>
 
-          <div id="lap-child-box" class="hidden bg-pink-50/90 border border-pink-200 rounded-xl p-3.5 space-y-3">
-            <p class="text-xs font-bold text-pink-900 flex items-center gap-1.5">
-              <span>👶 Dados da Criança de Colo (ocupa o mesmo assento do responsável)</span>
-            </p>
-           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 min-w-0">
-  <div class="sm:col-span-2 min-w-0">
-    <!-- ... -->
-  </div>
-  <div class="min-w-0">
-    <!-- ... -->
-  </div>
-  <div class="sm:col-span-3 min-w-0">
-    <!-- ... -->
-  </div>
-</div>
-                <label class="block text-[11px] font-bold text-pink-900 mb-1">Certidão / RG / CPF da Criança (opcional)</label>
-                <input type="text" id="form-lap-doc" placeholder="Número do documento ou observação" class="w-full px-3 py-1.5 text-xs border border-pink-300 rounded-lg bg-white focus:outline-none" />
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-emerald-900 text-xs font-semibold">
+              <i data-lucide="user-check" class="w-4 h-4 text-emerald-700 shrink-0"></i>
+              <span>Atendente responsável por este lançamento:</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="form-attendant" class="bg-white border border-emerald-300 text-slate-900 font-bold text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+              <span id="form-booked-at-label" class="text-[11px] text-emerald-700 font-medium"></span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">1. Dados do Passageiro</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nome Completo do Passageiro *</label>
+                <input type="text" id="form-name" required placeholder="Ex: Maria Clara de Souza" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">RG / CPF</label>
+                <input type="text" id="form-doc" placeholder="Ex: 12.345.678-9" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Telefone / WhatsApp</label>
+                <input type="text" id="form-phone" placeholder="Ex: (74) 99999-9999" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
             </div>
           </div>
 
-          <div id="minor-auth-box" class="hidden bg-amber-50/90 border border-amber-300 rounded-xl p-3.5 space-y-3">
-            <p class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
-              <i data-lucide="file-check-2" class="w-4 h-4 text-amber-700"></i>
-              <span>Controle de Autorização de Viagem (Menor de Idade)</span>
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">
+              Código de Grupo (opcional — para duplas/famílias)
+            </label>
+            <div class="flex gap-2">
+              <input type="text" id="form-group-code" placeholder="Ex: GRP-1042"
+                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg uppercase">
+              <button type="button" onclick="document.getElementById('form-group-code').value = generateGroupCode()"
+                class="px-3 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg whitespace-nowrap cursor-pointer">
+                Gerar
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+              <i data-lucide="baby" class="w-4 h-4 text-pink-600"></i>
+              <span>2. Faixa Etária, Criança de Colo e Autorização de Menor</span>
+            </h4>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-[11px] font-bold text-amber-950 mb-1">Status da Autorização</label>
-                <select id="form-auth-status" class="w-full px-3 py-1.5 text-xs border border-amber-300 rounded-lg bg-white focus:outline-none">
-                  <option value="Tem autorização">Tem autorização</option>
-                  <option value="Aguardando autorização">Aguardando autorização</option>
-                  <option value="Dispensa legal (parentesco/responsável)">Dispensa legal (parentesco/responsável)</option>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Faixa Etária</label>
+                <select id="form-age-group" onchange="toggleAgeAndAuthFields()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="Adulto">Adulto</option>
+                  <option value="Idoso (60+)">Idoso (60+)</option>
+                  <option value="Adolescente">Adolescente (12 a 17 anos)</option>
+                  <option value="Criança (Poltrona)">Criança com poltrona própria</option>
+                  <option value="Adulto + Criança de Colo">Adulto + Criança de Colo (até 5 anos)</option>
                 </select>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-amber-950 mb-1">Observação da Autorização</label>
-                <input type="text" id="form-auth-note" placeholder="Ex: Viaja com a mãe / Cartório pendente" class="w-full px-3 py-1.5 text-xs border border-amber-300 rounded-lg bg-white focus:outline-none" />
+                <label class="block text-xs font-bold text-slate-700 mb-1">Idade do Passageiro (opcional)</label>
+                <input type="text" id="form-passenger-age" placeholder="Ex: 34 anos ou 15 anos" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+            </div>
+
+            <div id="lap-child-box" class="hidden bg-pink-50/90 border border-pink-200 rounded-xl p-3.5 space-y-3">
+              <p class="text-xs font-bold text-pink-900 flex items-center gap-1.5">
+                <span>👶 Dados da Criança de Colo (ocupa o mesmo assento do responsável)</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 min-w-0">
+                <div class="sm:col-span-2 min-w-0">
+                  <label class="block text-[11px] font-bold text-pink-900 mb-1">Nome da Criança</label>
+                  <input type="text" id="form-lap-name" placeholder="Ex: Theo Mendes Rocha" class="w-full px-3 py-1.5 text-xs border border-pink-300 rounded-lg bg-white focus:outline-none" />
+                </div>
+                <div class="min-w-0">
+                  <label class="block text-[11px] font-bold text-pink-900 mb-1">Idade da Criança</label>
+                  <input type="text" id="form-lap-age" placeholder="Ex: 2 anos" class="w-full px-3 py-1.5 text-xs border border-pink-300 rounded-lg bg-white focus:outline-none" />
+                </div>
+                <div class="sm:col-span-3 min-w-0">
+                  <label class="block text-[11px] font-bold text-pink-900 mb-1">Certidão / RG / CPF da Criança (opcional)</label>
+                  <input type="text" id="form-lap-doc" placeholder="Número do documento ou observação" class="w-full px-3 py-1.5 text-xs border border-pink-300 rounded-lg bg-white focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <div id="minor-auth-box" class="hidden bg-amber-50/90 border border-amber-300 rounded-xl p-3.5 space-y-3">
+              <p class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
+                <i data-lucide="file-check-2" class="w-4 h-4 text-amber-700"></i>
+                <span>Controle de Autorização de Viagem (Menor de Idade)</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-amber-950 mb-1">Status da Autorização</label>
+                  <select id="form-auth-status" class="w-full px-3 py-1.5 text-xs border border-amber-300 rounded-lg bg-white focus:outline-none">
+                    <option value="Tem autorização">Tem autorização</option>
+                    <option value="Aguardando autorização">Aguardando autorização</option>
+                    <option value="Dispensa legal (parentesco/responsável)">Dispensa legal (parentesco/responsável)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-amber-950 mb-1">Observação da Autorização</label>
+                  <input type="text" id="form-auth-note" placeholder="Ex: Viaja com a mãe / Cartório pendente" class="w-full px-3 py-1.5 text-xs border border-amber-300 rounded-lg bg-white focus:outline-none" />
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">3. Atendimento Prioritário</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-purple-50/60 cursor-pointer text-xs font-medium text-slate-700">
-              <input type="checkbox" name="priority" value="Idoso" class="rounded text-purple-600 focus:ring-purple-500" />
-              <span>Idoso</span>
-            </label>
-            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-purple-50/60 cursor-pointer text-xs font-medium text-slate-700">
-              <input type="checkbox" name="priority" value="Gestante" class="rounded text-purple-600 focus:ring-purple-500" />
-              <span>Gestante</span>
-            </label>
-            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-purple-50/60 cursor-pointer text-xs font-medium text-slate-700">
-              <input type="checkbox" name="priority" value="PCD" class="rounded text-purple-600 focus:ring-purple-500" />
-              <span>PCD (Pessoa com Deficiência)</span>
-            </label>
-          </div>
-        </div>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 min-w-0">
-  <div class="min-w-0">
-    <label class="block text-xs font-bold text-slate-700 mb-1">Local de Embarque *</label>
-    <input type="text" id="form-boarding" required list="boarding-suggestions" class="w-full min-w-0 max-w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none">
-  </div>
-  <div class="min-w-0">
-    <label class="block text-xs font-bold text-slate-700 mb-1">Horário de Embarque</label>
-    <input type="time" id="form-boarding-time" class="w-full min-w-0 max-w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none">
-  </div>
-  <div class="min-w-0">
-    <label class="block text-xs font-bold text-slate-700 mb-1">Local de Desembarque / Destino *</label>
-    <input type="text" id="form-dropoff" required list="dropoff-suggestions" class="w-full min-w-0 max-w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none">
-  </div>
-</div>
-          <datalist id="boarding-suggestions">
-            <option value="Umburanas - BA"></option>
-            <option value="Jacobina - BA"></option>
-            <option value="Mirangaba - BA"></option>
-            <option value="Ourolândia - BA"></option>
-            <option value="Montes Claros - MG"></option>
-          </datalist>
-          <datalist id="dropoff-suggestions">
-            <option value="São Bernardo do Campo - SP"></option>
-            <option value="São Paulo - SP"></option>
-            <option value="Belo Horizonte - MG"></option>
-            <option value="Contagem - MG"></option>
-          </datalist>
-        </div>
-
-        <div id="payment-fields-row" class="grid grid-cols-1 sm:grid-cols-3 gap-3 min-w-0">
-  <div class="min-w-0">
-    <label class="block text-xs font-bold text-slate-700 mb-1">Status do Pagamento</label>
-    <select id="form-payment-status" onchange="updatePaymentFields()" class="w-full min-w-0 max-w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-     <option value="Pago">Pago</option>
-      <option value="Pago 50%">Pago 50%</option>
-      <option value="Pendente">Pendente</option>
-    </select>
-  </div>
-  <div class="min-w-0">
-    <label class="block text-xs font-bold text-slate-700 mb-1">Valor da Passagem (R$)</label>
-    <input type="number" step="0.01" min="0" id="form-price" oninput="updatePaymentFields()" class="w-full min-w-0 max-w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-  </div>
-  <div id="paid-amount-wrapper" class="hidden min-w-0">
-    <label id="paid-amount-label" class="block text-xs font-bold text-teal-800 mb-1">Valor Pago (R$)</label>
-    <input type="number" step="0.01" min="0" id="form-paid-amount" class="w-full min-w-0 max-w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-  </div>
-</div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Bagagem / Observação</label>
-          <input type="text" id="form-notes" placeholder="Ex: 2 malas grandes, caixa de som..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
-
-        <div id="migrate-passenger-box" class="hidden bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 space-y-2.5">
-          <div class="flex items-center gap-2 text-indigo-950 font-bold text-xs">
-            <i data-lucide="arrow-left-right" class="w-4 h-4 text-indigo-700"></i>
-            <span>Migrar Passageiro para Outra Poltrona ou Outra Viagem</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-semibold text-indigo-900 mb-1">Viagem de Destino</label>
-              <select id="migrate-target-trip" onchange="updateMigrateSeatOptions()" class="w-full px-3 py-2 text-xs bg-white border border-indigo-300 rounded-lg focus:outline-none"></select>
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-indigo-900 mb-1">Poltrona Livre de Destino</label>
-              <select id="migrate-target-seat" class="w-full px-3 py-2 text-xs bg-white border border-indigo-300 rounded-lg focus:outline-none"></select>
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">3. Atendimento Prioritário</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-purple-50/60 cursor-pointer text-xs font-medium text-slate-700">
+                <input type="checkbox" name="priority" value="Idoso" class="rounded text-purple-600 focus:ring-purple-500" />
+                <span>Idoso</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-purple-50/60 cursor-pointer text-xs font-medium text-slate-700">
+                <input type="checkbox" name="priority" value="Gestante" class="rounded text-purple-600 focus:ring-purple-500" />
+                <span>Gestante</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-purple-50/60 cursor-pointer text-xs font-medium text-slate-700">
+                <input type="checkbox" name="priority" value="PCD" class="rounded text-purple-600 focus:ring-purple-500" />
+                <span>PCD (Pessoa com Deficiência)</span>
+              </label>
             </div>
           </div>
-          <div class="flex justify-end">
-            <button type="button" onclick="migrateCurrentPassenger()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition cursor-pointer">
-              Confirmar Migração
-            </button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 min-w-0">
+            <div class="min-w-0">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Local de Embarque *</label>
+              <input type="text" id="form-boarding" required list="boarding-suggestions" class="w-full min-w-0 max-w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none">
+            </div>
+            <div class="min-w-0">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Horário de Embarque</label>
+              <input type="time" id="form-boarding-time" class="w-full min-w-0 max-w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none">
+            </div>
+            <div class="min-w-0">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Local de Desembarque / Destino *</label>
+              <input type="text" id="form-dropoff" required list="dropoff-suggestions" class="w-full min-w-0 max-w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none">
+            </div>
+            <datalist id="boarding-suggestions">
+              <option value="Umburanas - BA"></option>
+              <option value="Jacobina - BA"></option>
+              <option value="Mirangaba - BA"></option>
+              <option value="Ourolândia - BA"></option>
+              <option value="Montes Claros - MG"></option>
+            </datalist>
+            <datalist id="dropoff-suggestions">
+              <option value="São Bernardo do Campo - SP"></option>
+              <option value="São Paulo - SP"></option>
+              <option value="Belo Horizonte - MG"></option>
+              <option value="Contagem - MG"></option>
+            </datalist>
+          </div>
+
+          <div id="payment-fields-row" class="grid grid-cols-1 sm:grid-cols-3 gap-3 min-w-0">
+            <div class="min-w-0">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Status do Pagamento</label>
+              <select id="form-payment-status" onchange="updatePaymentFields()" class="w-full min-w-0 max-w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+                <option value="Pago">Pago</option>
+                <option value="Pago 50%">Pago 50%</option>
+                <option value="Pendente">Pendente</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Valor da Passagem (R$)</label>
+              <input type="number" step="0.01" min="0" id="form-price" oninput="updatePaymentFields()" class="w-full min-w-0 max-w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+            <div id="paid-amount-wrapper" class="hidden min-w-0">
+              <label id="paid-amount-label" class="block text-xs font-bold text-teal-800 mb-1">Valor Pago (R$)</label>
+              <input type="number" step="0.01" min="0" id="form-paid-amount" class="w-full min-w-0 max-w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Bagagem / Observação</label>
+            <input type="text" id="form-notes" placeholder="Ex: 2 malas grandes, caixa de som..." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div id="migrate-passenger-box" class="hidden bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-center gap-2 text-indigo-950 font-bold text-xs">
+              <i data-lucide="arrow-left-right" class="w-4 h-4 text-indigo-700"></i>
+              <span>Migrar Passageiro para Outra Poltrona ou Outra Viagem</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-indigo-900 mb-1">Viagem de Destino</label>
+                <select id="migrate-target-trip" onchange="updateMigrateSeatOptions()" class="w-full px-3 py-2 text-xs bg-white border border-indigo-300 rounded-lg focus:outline-none"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-indigo-900 mb-1">Poltrona Livre de Destino</label>
+                <select id="migrate-target-seat" class="w-full px-3 py-2 text-xs bg-white border border-indigo-300 rounded-lg focus:outline-none"></select>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" onclick="migrateCurrentPassenger()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition cursor-pointer">
+                Confirmar Migração
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="seat-form-footer px-4 sm:px-5 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-white shrink-0">
           <div class="flex items-center gap-2">
             <button type="button" id="btn-release-seat" onclick="releaseCurrentSeat()" class="hidden bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-semibold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition cursor-pointer">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -567,7 +573,7 @@
             </button>
           </div>
 
-          <div class="shrink-0 flex flex-wrap items-center justify-end gap-2 border-t bg-white px-4 py-3">
+          <div class="flex flex-wrap items-center justify-end gap-2">
             <button type="button" onclick="closeSeatModal()" class="px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition cursor-pointer">
               Cancelar
             </button>
@@ -598,7 +604,7 @@
           <i data-lucide="calendar-plus" class="w-5 h-5 text-emerald-400"></i>
           <span>Nova Viagem</span>
         </h3>
-        <button onclick="closeTripModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 cursor-pointer">
+        <button type="button" onclick="closeTripModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -645,7 +651,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: CONFIGURAÇÕES DA AGÊNCIA E ATENDENTES                       -->
+  <!-- MODAL 3: CONFIGURAÇÕES DA AGÊNCIA E ATENDENTES                        -->
   <!-- ===================================================================== -->
   <div id="settings-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 no-print">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-fade-in">
@@ -654,7 +660,7 @@
           <i data-lucide="settings" class="w-5 h-5 text-emerald-400"></i>
           <span>Configurações da Agência</span>
         </h3>
-        <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 cursor-pointer">
+        <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -703,12 +709,41 @@
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeConfirmModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">
           Cancelar
         </button>
-        <button id="confirm-ok-btn" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2 rounded-xl shadow cursor-pointer">
+        <button type="button" id="confirm-ok-btn" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2 rounded-xl shadow cursor-pointer">
           Confirmar
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: BUSCAR CLIENTE -->
+  <div id="passenger-search-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Buscar cliente</h3>
+          <p class="text-xs text-slate-500">Pesquise por nome, RG/CPF ou telefone na viagem atual e anteriores.</p>
+        </div>
+        <button type="button" onclick="closePassengerSearchModal()" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 text-sm font-semibold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-4 border-b bg-slate-50">
+        <input
+          type="text"
+          id="passenger-search-input"
+          oninput="renderPassengerSearchResults()"
+          placeholder="Ex.: Maria, 123.456.789-00 ou (74) 99999-9999"
+          class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        />
+      </div>
+
+      <div id="passenger-search-results" class="p-4 overflow-y-auto space-y-2.5 bg-slate-50/60 flex-1 text-sm">
+        <p class="text-slate-500">Digite pelo menos 2 caracteres para buscar.</p>
       </div>
     </div>
   </div>
@@ -720,9 +755,9 @@
     const STORAGE_KEY = 'davi_luan_viagens_turismo_v2_supabase';
 
     const SUPABASE_URL = "https://rtdbcnkaejzziuadahdh.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0ZGJjbmthZWp6eml1YWRhaGRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMzE2NzQsImV4cCI6MjExMjYwNzY3NH0.xBekTcUUiHNM3nwdcQxgJamjgjfLvmcYxNARCOBb900";
-const SUPABASE_TABLE = "agencia_estado";
-const SUPABASE_ROW_ID = "principal";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ0ZGJjbmthZWp6eml1YWRhaGRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMzE2NzQsImV4cCI6MjExMjYwNzY3NH0.xBekTcUUiHNM3nwdcQxgJamjgjfLvmcYxNARCOBb900";
+    const SUPABASE_TABLE = "agencia_estado";
+    const SUPABASE_ROW_ID = "principal";
 
     let isSyncingFromCloud = false;
     let pushTimeout = null;
@@ -736,8 +771,8 @@ const SUPABASE_ROW_ID = "principal";
           "Prefer": "resolution=merge-duplicates,return=representation"
         }
       };
-    
     }
+
     async function syncFromSupabase(silent = true) {
       try {
         const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=dados,atualizado_em`;
@@ -800,53 +835,54 @@ const SUPABASE_ROW_ID = "principal";
         console.warn("Erro ao enviar para Supabase:", err.message);
       }
     }
-function generateGroupCode() {
-  const num = Math.floor(1000 + Math.random() * 9000);
-  return `GRP-${num}`;
-}
 
-function getGroupMembers(reservationsObj, seatNumber) {
-  const entries = Object.entries(reservationsObj || {});
-  const current = reservationsObj?.[seatNumber];
-  if (!current) return [];
-  if (current.groupCode) {
-    return entries
-      .filter(([, r]) => r && r.groupCode === current.groupCode)
-      .map(([seat, r]) => ({ seat, ...r }));
-  }
-  return [{ seat: seatNumber, ...current }];
-}
+    function generateGroupCode() {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `GRP-${num}`;
+    }
 
-function getGroupBadge(members) {
-  const count = members.length;
-  if (count <= 1) return { label: 'Sozinho', isGroup: false };
-  if (count === 2) return { label: 'Dupla (2)', isGroup: true };
-  return { label: `Grupo (${count})`, isGroup: true };
-}
+    function getGroupMembers(reservationsObj, seatNumber) {
+      const entries = Object.entries(reservationsObj || {});
+      const current = reservationsObj?.[seatNumber];
+      if (!current) return [];
+      if (current.groupCode) {
+        return entries
+          .filter(([, r]) => r && r.groupCode === current.groupCode)
+          .map(([seat, r]) => ({ seat, ...r }));
+      }
+      return [{ seat: seatNumber, ...current }];
+    }
 
-const DEFAULT_WA_TEMPLATE = [
-  'Olá *{passageiro}*! Segue a confirmação da sua reserva na *{agencia}*:',
-  '',
-  '🚌 *Viagem:* {viagem}',
-  '💺 *Poltrona:* {poltrona}',
-  '📅 *Data:* {data} às {hora} (chegar 30 minutos antes)',
-  '📍 *Embarque:* {embarque}',
-  '🏁 *Destino:* {destino}',
-  '⚠️ Obs.: O horário está sujeito a alterações.',
-  '',
-  '💳 *Pagamento e Garantia da Vaga:*',
-  'A vaga só é garantida mediante o pagamento mínimo de 50% do valor:',
-  '- Saída de SP ou Perdizes (MG): R$ 500 (50%: R$ 250)',
-  '- Demais cidades de MG: R$ 450 (50%: R$ 225)',
-  '',
-  'Confira a sua situação:',
-  '*{situacaoPagamento}*',
-  '',
-  '🧳 *Bagagem:* Cada passageiro tem direito a 2 malas médias.',
-  '🔄 *Desistência:* Em caso de imprevisto, pedimos a gentileza de nos avisar com antecedência.',
-  '',
-  'Qualquer dúvida, estou à disposição! 🙋 *Atendente:* {atendente}'
-].join('\n');
+    function getGroupBadge(members) {
+      const count = members.length;
+      if (count <= 1) return { label: 'Sozinho', isGroup: false };
+      if (count === 2) return { label: 'Dupla (2)', isGroup: true };
+      return { label: `Grupo (${count})`, isGroup: true };
+    }
+
+    const DEFAULT_WA_TEMPLATE = [
+      'Olá *{passageiro}*! Segue a confirmação da sua reserva na *{agencia}*:',
+      '',
+      '🚌 *Viagem:* {viagem}',
+      '💺 *Poltrona:* {poltrona}',
+      '📅 *Data:* {data} às {hora} (chegar 30 minutos antes)',
+      '📍 *Embarque:* {embarque}',
+      '🏁 *Destino:* {destino}',
+      '⚠️ Obs.: O horário está sujeito a alterações.',
+      '',
+      '💳 *Pagamento e Garantia da Vaga:*',
+      'A vaga só é garantida mediante o pagamento mínimo de 50% do valor:',
+      '- Saída de SP ou Perdizes (MG): R$ 500 (50%: R$ 250)',
+      '- Demais cidades de MG: R$ 450 (50%: R$ 225)',
+      '',
+      'Confira a sua situação:',
+      '*{pagamento}*',
+      '',
+      '🧳 *Bagagem:* Cada passageiro tem direito a 2 malas médias.',
+      '🔄 *Desistência:* Em caso de imprevisto, pedimos a gentileza de nos avisar com antecedência.',
+      '',
+      'Qualquer dúvida, estou à disposição! 🙋 *Atendente:* {atendente}'
+    ].join('\n');
 
     function buildDefaultDriverSeats() {
       return {
@@ -1419,16 +1455,17 @@ const DEFAULT_WA_TEMPLATE = [
 
         const hasLap = res.ageGroup === 'Adulto + Criança de Colo' || Boolean(res.lapChildName);
         const isMinorOrLap = res.ageGroup === 'Adolescente' || res.ageGroup === 'Criança (Poltrona)' || hasLap;
-const groupMembers = getGroupMembers(trip.reservations, res.seat);
-const groupBadge = getGroupBadge(groupMembers);
-const groupHtml = res.groupCode
-  ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">${escapeHtml(res.groupCode)} • ${escapeHtml(groupBadge.label)}</span>`
-  : '';
+        const groupMembers = getGroupMembers(trip.reservations, res.seat);
+        const groupBadge = getGroupBadge(groupMembers);
+        const groupHtml = res.groupCode
+          ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">${escapeHtml(res.groupCode)} • ${escapeHtml(groupBadge.label)}</span>`
+          : '';
+
         return `
           <div class="p-3 rounded-xl border ${res.authStatus === 'Aguardando autorização' ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200 bg-slate-50/60'} hover:border-slate-300 transition">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                <button onclick="openSeatModal(${res.seat})" class="w-9 h-9 rounded-lg bg-slate-900 text-white font-extrabold text-sm flex items-center justify-center shrink-0 hover:bg-emerald-600 transition cursor-pointer">
+                <button type="button" onclick="openSeatModal(${res.seat})" class="w-9 h-9 rounded-lg bg-slate-900 text-white font-extrabold text-sm flex items-center justify-center shrink-0 hover:bg-emerald-600 transition cursor-pointer">
                   ${paddedSeat}
                 </button>
                 <div class="min-w-0">
@@ -1452,27 +1489,27 @@ const groupHtml = res.groupCode
             </div>
 
             ${(res.priorities?.length || hasLap || isMinorOrLap || res.groupCode) ? `
-  <div class="mt-1.5 flex flex-wrap gap-1">
-    ${groupHtml}
-    ${(res.priorities || []).map(p => `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold">★ ${escapeHtml(p)}</span>`).join('')}
-    ${hasLap ? `<span class="px-1.5 py-0.5 rounded bg-pink-100 text-pink-800 text-[10px] font-bold">👶 Colo: ${escapeHtml(res.lapChildName || 'Criança')}</span>` : ''}
-    ${isMinorOrLap ? (
-      res.authStatus === 'Aguardando autorização'
-        ? `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">⚠ Aguard. Autorização</span>`
-        : `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">✔ ${escapeHtml(res.authStatus)}</span>`
-    ) : ''}
-  </div>
-` : ''}
+              <div class="mt-1.5 flex flex-wrap gap-1">
+                ${groupHtml}
+                ${(res.priorities || []).map(p => `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold">★ ${escapeHtml(p)}</span>`).join('')}
+                ${hasLap ? `<span class="px-1.5 py-0.5 rounded bg-pink-100 text-pink-800 text-[10px] font-bold">👶 Colo: ${escapeHtml(res.lapChildName || 'Criança')}</span>` : ''}
+                ${isMinorOrLap ? (
+                  res.authStatus === 'Aguardando autorização'
+                    ? `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">⚠ Aguard. Autorização</span>`
+                    : `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">✔ ${escapeHtml(res.authStatus)}</span>`
+                ) : ''}
+              </div>
+            ` : ''}
 
             <div class="mt-2.5 pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2">
-              <button onclick="openSeatModal(${res.seat})" class="text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1 cursor-pointer">
+              <button type="button" onclick="openSeatModal(${res.seat})" class="text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1 cursor-pointer">
                 <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Editar / Migrar
               </button>
               <div class="flex items-center gap-1.5">
-                <button onclick="sendWhatsAppDirect(${res.seat})" class="text-xs font-semibold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg flex items-center gap-1 transition cursor-pointer">
+                <button type="button" onclick="sendWhatsAppDirect(${res.seat})" class="text-xs font-semibold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg flex items-center gap-1 transition cursor-pointer">
                   <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
                 </button>
-                <button onclick="generateSingleTicketPDF(${res.seat})" class="text-xs font-semibold bg-sky-100 hover:bg-sky-200 text-sky-800 px-2.5 py-1 rounded-lg flex items-center gap-1 transition cursor-pointer">
+                <button type="button" onclick="generateSingleTicketPDF(${res.seat})" class="text-xs font-semibold bg-sky-100 hover:bg-sky-200 text-sky-800 px-2.5 py-1 rounded-lg flex items-center gap-1 transition cursor-pointer">
                   <i data-lucide="printer" class="w-3.5 h-3.5"></i> Bilhete PDF
                 </button>
               </div>
@@ -1556,127 +1593,128 @@ const groupHtml = res.groupCode
       showToast(`Passageiro migrado para a poltrona ${String(targetSeat).padStart(2, '0')} (${formatDateBR(targetTrip.date)})!`, 'success');
     }
 
-function openSeatModal(seatNum, posLabel) {
-  const trip = getActiveTrip();
-  if (!trip) return;
-const existingRes = trip?.reservations?.[seatNum] || null;
-populateBoardingDropoffOptions(existingRes?.boarding, existingRes?.dropoff);
-  const setText = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  };
-  const setVal = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.value = val;
-  };
-  const toggleCls = (id, cls, add) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (add) el.classList.add(cls);
-    else el.classList.remove(cls);
-  };
+    function openSeatModal(seatNum, posLabel) {
+      const trip = getActiveTrip();
+      if (!trip) return;
+      const existingRes = trip?.reservations?.[seatNum] || null;
+      populateBoardingDropoffOptions(existingRes?.boarding, existingRes?.dropoff);
 
-  const res = (trip.reservations || {})[seatNum];
-  const padded = String(seatNum).padStart(2, '0');
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      const toggleCls = (id, cls, add) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (add) el.classList.add(cls);
+        else el.classList.remove(cls);
+      };
 
-  setVal('form-seat-num', seatNum);
-  setText('modal-seat-number', padded);
-  setText('modal-seat-position', `Posição: ${posLabel || getSeatPositionLabel(seatNum)}`);
-  document.querySelectorAll('input[name="priority"]').forEach(cb => { cb.checked = false; });
+      const res = (trip.reservations || {})[seatNum];
+      const padded = String(seatNum).padStart(2, '0');
 
-  toggleCls('driver-seat-banner', 'hidden', true);
-  toggleCls('btn-restore-driver', 'hidden', true);
-  toggleCls('migrate-passenger-box', 'hidden', true);
+      setVal('form-seat-num', seatNum);
+      setText('modal-seat-number', padded);
+      setText('modal-seat-position', `Posição: ${posLabel || getSeatPositionLabel(seatNum)}`);
+      document.querySelectorAll('input[name="priority"]').forEach(cb => { cb.checked = false; });
 
-  const modalBadge = document.getElementById('modal-seat-badge');
-  if (modalBadge) {
-    modalBadge.className = 'bg-emerald-500 text-slate-950 font-extrabold text-lg w-11 h-11 rounded-xl flex items-center justify-center shadow';
-  }
+      toggleCls('driver-seat-banner', 'hidden', true);
+      toggleCls('btn-restore-driver', 'hidden', true);
+      toggleCls('migrate-passenger-box', 'hidden', true);
 
-  if (res && res.isDriverSeat) {
-    if (modalBadge) {
-      modalBadge.className = 'bg-slate-700 text-sky-400 font-extrabold text-lg w-11 h-11 rounded-xl flex items-center justify-center shadow';
+      const modalBadge = document.getElementById('modal-seat-badge');
+      if (modalBadge) {
+        modalBadge.className = 'bg-emerald-500 text-slate-950 font-extrabold text-lg w-11 h-11 rounded-xl flex items-center justify-center shadow';
+      }
+
+      if (res && res.isDriverSeat) {
+        if (modalBadge) {
+          modalBadge.className = 'bg-slate-700 text-sky-400 font-extrabold text-lg w-11 h-11 rounded-xl flex items-center justify-center shadow';
+        }
+        toggleCls('driver-seat-banner', 'hidden', false);
+        setText('modal-seat-title', `Poltrona ${padded} — Reservada para Motorista`);
+        const form = document.getElementById('seat-form');
+        if (form) form.reset();
+        setVal('form-seat-num', seatNum);
+        setVal('form-name', res.name || 'Motorista (Equipe)');
+        setVal('form-boarding', res.boarding || 'Garagem / Agência');
+        setVal('form-dropoff', res.dropoff || 'Destino Final');
+        setVal('form-attendant', appState.settings.activeAttendant);
+        setText('form-booked-at-label', '');
+        toggleCls('btn-release-seat', 'hidden', true);
+      } else if (res) {
+        setText('modal-seat-title', `Editar Poltrona ${padded}`);
+        setVal('form-name', res.name || '');
+        setVal('form-doc', res.doc || '');
+        setVal('form-phone', res.phone || '');
+        setVal('form-group-code', res.groupCode || '');
+        setVal('form-age-group', res.ageGroup || 'Adulto');
+        setVal('form-passenger-age', res.passengerAge || '');
+        setVal('form-lap-name', res.lapChildName || '');
+        setVal('form-lap-age', res.lapChildAge || '');
+        setVal('form-lap-doc', res.lapChildDoc || '');
+        setVal('form-auth-status', res.authStatus || 'Tem autorização');
+        setVal('form-auth-note', res.authNote || '');
+        setVal('form-boarding', res.boarding || '');
+        setVal('form-dropoff', res.dropoff || '');
+        setVal('form-boarding-time', res.boardingTime || '');
+
+        const validStatus = (res.paymentStatus === 'Pago' || res.paymentStatus === 'Pago 50%' || res.paymentStatus === 'Pendente')
+          ? res.paymentStatus
+          : 'Pago';
+        setVal('form-payment-status', validStatus);
+        setVal('form-price', res.price !== undefined ? res.price : (trip.defaultPrice || ''));
+        setVal('form-paid-amount', res.paidAmount !== undefined ? res.paidAmount : '');
+        setVal('form-notes', res.notes || '');
+        setVal('form-attendant', res.attendant || appState.settings.activeAttendant);
+        setText('form-booked-at-label', res.bookedAt ? `em ${res.bookedAt}` : '');
+
+        if (Array.isArray(res.priorities)) {
+          res.priorities.forEach(p => {
+            const cb = document.querySelector(`input[name="priority"][value="${p}"]`);
+            if (cb) cb.checked = true;
+          });
+        }
+
+        toggleCls('btn-release-seat', 'hidden', false);
+        toggleCls('migrate-passenger-box', 'hidden', false);
+        if (typeof updateMigrateTripOptions === 'function') updateMigrateTripOptions();
+        if (seatNum === 3 || seatNum === 4) toggleCls('btn-restore-driver', 'hidden', false);
+      } else {
+        setText('modal-seat-title', `Nova Reserva — Poltrona ${padded}`);
+        const form = document.getElementById('seat-form');
+        if (form) form.reset();
+        setVal('form-seat-num', seatNum);
+        setVal('form-age-group', 'Adulto');
+        setVal('form-boarding-time', '');
+        setVal('form-auth-status', 'Tem autorização');
+        setVal('form-payment-status', 'Pago');
+        setVal('form-price', trip.defaultPrice || '');
+        setVal('form-paid-amount', trip.defaultPrice || '');
+        setVal('form-attendant', appState.settings.activeAttendant);
+        setText('form-booked-at-label', '(Agora)');
+        toggleCls('btn-release-seat', 'hidden', true);
+        if (seatNum === 3 || seatNum === 4) toggleCls('btn-restore-driver', 'hidden', false);
+      }
+
+      if (typeof toggleAgeAndAuthFields === 'function') toggleAgeAndAuthFields();
+      if (typeof updatePaymentFields === 'function') updatePaymentFields();
+
+      const modal = document.getElementById('seat-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        const nameInput = document.getElementById('form-name');
+        if (nameInput) nameInput.focus();
+      }, 60);
     }
-    toggleCls('driver-seat-banner', 'hidden', false);
-    setText('modal-seat-title', `Poltrona ${padded} — Reservada para Motorista`);
-    const form = document.getElementById('seat-form');
-    if (form) form.reset();
-    setVal('form-seat-num', seatNum);
-    setVal('form-name', res.name || 'Motorista (Equipe)');
-    setVal('form-boarding', res.boarding || 'Garagem / Agência');
-    setVal('form-dropoff', res.dropoff || 'Destino Final');
-    setVal('form-attendant', appState.settings.activeAttendant);
-    setText('form-booked-at-label', '');
-    toggleCls('btn-release-seat', 'hidden', true);
-  } else if (res) {
-    setText('modal-seat-title', `Editar Poltrona ${padded}`);
-    setVal('form-name', res.name || '');
-    setVal('form-doc', res.doc || '');
-    setVal('form-phone', res.phone || '');
-    setVal('form-group-code', res.groupCode || '');
-    setVal('form-age-group', res.ageGroup || 'Adulto');
-    setVal('form-passenger-age', res.passengerAge || '');
-    setVal('form-lap-name', res.lapChildName || '');
-    setVal('form-lap-age', res.lapChildAge || '');
-    setVal('form-lap-doc', res.lapChildDoc || '');
-    setVal('form-auth-status', res.authStatus || 'Tem autorização');
-    setVal('form-auth-note', res.authNote || '');
-    setVal('form-boarding', res.boarding || '');
-    setVal('form-dropoff', res.dropoff || '');
-setVal('form-boarding-time', res.boardingTime || '');
-    
-    const validStatus = (res.paymentStatus === 'Pago' || res.paymentStatus === 'Pago 50%' || res.paymentStatus === 'Pendente')
-      ? res.paymentStatus
-      : 'Pago';
-    setVal('form-payment-status', validStatus);
-    setVal('form-price', res.price !== undefined ? res.price : (trip.defaultPrice || ''));
-    setVal('form-paid-amount', res.paidAmount !== undefined ? res.paidAmount : '');
-    setVal('form-notes', res.notes || '');
-    setVal('form-attendant', res.attendant || appState.settings.activeAttendant);
-    setText('form-booked-at-label', res.bookedAt ? `em ${res.bookedAt}` : '');
-
-    if (Array.isArray(res.priorities)) {
-      res.priorities.forEach(p => {
-        const cb = document.querySelector(`input[name="priority"][value="${p}"]`);
-        if (cb) cb.checked = true;
-      });
-    }
-
-    toggleCls('btn-release-seat', 'hidden', false);
-    toggleCls('migrate-passenger-box', 'hidden', false);
-    if (typeof updateMigrateTripOptions === 'function') updateMigrateTripOptions();
-    if (seatNum === 3 || seatNum === 4) toggleCls('btn-restore-driver', 'hidden', false);
-  } else {
-    setText('modal-seat-title', `Nova Reserva — Poltrona ${padded}`);
-    const form = document.getElementById('seat-form');
-    if (form) form.reset();
-    setVal('form-seat-num', seatNum);
-    setVal('form-age-group', 'Adulto');
-    setVal('form-boarding-time', '');
-    setVal('form-auth-status', 'Tem autorização');
-    setVal('form-payment-status', 'Pago');
-    setVal('form-price', trip.defaultPrice || '');
-    setVal('form-paid-amount', trip.defaultPrice || '');
-    setVal('form-attendant', appState.settings.activeAttendant);
-    setText('form-booked-at-label', '(Agora)');
-    toggleCls('btn-release-seat', 'hidden', true);
-    if (seatNum === 3 || seatNum === 4) toggleCls('btn-restore-driver', 'hidden', false);
-  }
-
-  if (typeof toggleAgeAndAuthFields === 'function') toggleAgeAndAuthFields();
-  if (typeof updatePaymentFields === 'function') updatePaymentFields();
-
-  const modal = document.getElementById('seat-modal');
-  if (modal) {
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-  }
-  if (window.lucide) lucide.createIcons();
-  setTimeout(() => {
-    const nameInput = document.getElementById('form-name');
-    if (nameInput) nameInput.focus();
-  }, 60);
-}
 
     function convertDriverSeatToPassenger() {
       const seatNum = Number(document.getElementById('form-seat-num').value);
@@ -1750,9 +1788,9 @@ setVal('form-boarding-time', res.boardingTime || '');
         groupCode: (document.getElementById('form-group-code')?.value || '').trim().toUpperCase(),
         ageGroup,
         passengerAge: document.getElementById('form-passenger-age').value.trim(),
-        lapChildName: hasLapChild ? document.getElementById('form-lap-name').value.trim() : '',
-        lapChildAge: hasLapChild ? document.getElementById('form-lap-age').value.trim() : '',
-        lapChildDoc: hasLapChild ? document.getElementById('form-lap-doc').value.trim() : '',
+        lapChildName: hasLapChild ? (document.getElementById('form-lap-name')?.value || '').trim() : '',
+        lapChildAge: hasLapChild ? (document.getElementById('form-lap-age')?.value || '').trim() : '',
+        lapChildDoc: hasLapChild ? (document.getElementById('form-lap-doc')?.value || '').trim() : '',
         authStatus: isMinorOrHasLap ? document.getElementById('form-auth-status').value : '',
         authNote: isMinorOrHasLap ? document.getElementById('form-auth-note').value.trim() : '',
         priorities,
@@ -1767,708 +1805,704 @@ setVal('form-boarding-time', res.boardingTime || '');
         bookedAt: (existing && !existing.isDriverSeat && existing.bookedAt) ? existing.bookedAt : formatNowBR()
       };
     }
-function normalizeText(str) {
-  return String(str || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
-function normalizeDigits(str) {
-  return String(str || '').replace(/\D/g, '');
-}
-
-function findDuplicatePassenger(trip, candidate) {
-  const reservations = trip?.reservations || {};
-  const candDoc = normalizeDigits(candidate.doc);
-  const candNameDigits = normalizeDigits(candidate.name);
-  const candPhone = normalizeDigits(candidate.phone);
-  const candName = normalizeText(candidate.name);
-  const candDocs = new Set([candDoc, candNameDigits].filter(d => d.length >= 5));
-
-  for (const [seatKey, res] of Object.entries(reservations)) {
-    if (!res || res.isDriverSeat) continue;
-    if (Number(seatKey) === Number(candidate.seat)) continue;
-
-    const resDocs = new Set(
-      [normalizeDigits(res.doc), normalizeDigits(res.name)].filter(d => d.length >= 5)
-    );
-    if ([...candDocs].some(d => resDocs.has(d))) {
-      return { ...res, seat: seatKey, matchType: 'doc' };
+    function normalizeText(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim();
     }
 
-    const resPhone = normalizeDigits(res.phone);
-    if (candPhone && candPhone.length >= 8 && resPhone === candPhone) {
-      return { ...res, seat: seatKey, matchType: 'phone' };
+    function normalizeDigits(str) {
+      return String(str || '').replace(/\D/g, '');
     }
 
-    const resName = normalizeText(res.name);
-    if (candName && resName === candName) {
-      return { ...res, seat: seatKey, matchType: 'name' };
+    function findDuplicatePassenger(trip, candidate) {
+      const reservations = trip?.reservations || {};
+      const candDoc = normalizeDigits(candidate.doc);
+      const candNameDigits = normalizeDigits(candidate.name);
+      const candPhone = normalizeDigits(candidate.phone);
+      const candName = normalizeText(candidate.name);
+      const candDocs = new Set([candDoc, candNameDigits].filter(d => d.length >= 5));
+
+      for (const [seatKey, res] of Object.entries(reservations)) {
+        if (!res || res.isDriverSeat) continue;
+        if (Number(seatKey) === Number(candidate.seat)) continue;
+
+        const resDocs = new Set(
+          [normalizeDigits(res.doc), normalizeDigits(res.name)].filter(d => d.length >= 5)
+        );
+        if ([...candDocs].some(d => resDocs.has(d))) {
+          return { ...res, seat: seatKey, matchType: 'doc' };
+        }
+
+        const resPhone = normalizeDigits(res.phone);
+        if (candPhone && candPhone.length >= 8 && resPhone === candPhone) {
+          return { ...res, seat: seatKey, matchType: 'phone' };
+        }
+
+        const resName = normalizeText(res.name);
+        if (candName && resName === candName) {
+          return { ...res, seat: seatKey, matchType: 'name' };
+        }
+      }
+      return null;
     }
-  }
-  return null;
-}
+
     function openPassengerSearchModal() {
-  const modal = document.getElementById('passenger-search-modal');
-  const input = document.getElementById('passenger-search-input');
-  if (!modal) return;
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-  if (input) {
-    input.value = '';
-    input.focus();
-  }
-  renderPassengerSearchResults();
-}
-
-function closePassengerSearchModal() {
-  const modal = document.getElementById('passenger-search-modal');
-  if (!modal) return;
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
-}
-
-function searchPassengersAcrossTrips(query) {
-  const qText = normalizeText(query);
-  const qDigits = normalizeDigits(query);
-  if (qText.length < 2 && qDigits.length < 3) return [];
-
-  const activeTrip = typeof getActiveTrip === 'function' ? getActiveTrip() : null;
-  const trips = Array.isArray(appState?.trips)
-    ? appState.trips
-    : Object.values(appState?.trips || {});
-
-  const matches = [];
-
-  for (const trip of trips) {
-    if (!trip?.reservations) continue;
-    const isCurrent = activeTrip && trip.id === activeTrip.id;
-
-    for (const [seatKey, res] of Object.entries(trip.reservations)) {
-      if (!res || res.isDriverSeat) continue;
-
-      const nameNorm = normalizeText(res.name);
-      const docDigits = normalizeDigits(res.doc);
-      const phoneDigits = normalizeDigits(res.phone);
-
-      const matchName = qText.length >= 2 && nameNorm.includes(qText);
-      const matchDoc = qDigits.length >= 3 && docDigits.includes(qDigits);
-      const matchPhone = qDigits.length >= 3 && phoneDigits.includes(qDigits);
-
-      if (matchName || matchDoc || matchPhone) {
-        matches.push({
-          tripId: trip.id,
-          tripLabel: trip.date || trip.title || trip.name || 'Viagem',
-          isCurrent,
-          seat: seatKey,
-          name: res.name || 'Sem nome',
-          doc: res.doc || '',
-          phone: res.phone || '',
-          boarding: res.boarding || '',
-          dropoff: res.dropoff || '',
-          attendant: res.attendant || ''
-        });
+      const modal = document.getElementById('passenger-search-modal');
+      const input = document.getElementById('passenger-search-input');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (input) {
+        input.value = '';
+        input.focus();
       }
+      renderPassengerSearchResults();
     }
-  }
 
-  matches.sort((a, b) => Number(b.isCurrent) - Number(a.isCurrent) || Number(a.seat) - Number(b.seat));
-  return matches;
-}
+    function closePassengerSearchModal() {
+      const modal = document.getElementById('passenger-search-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
 
-function renderPassengerSearchResults() {
-  const input = document.getElementById('passenger-search-input');
-  const container = document.getElementById('passenger-search-results');
-  if (!input || !container) return;
+    function searchPassengersAcrossTrips(query) {
+      const qText = normalizeText(query);
+      const qDigits = normalizeDigits(query);
+      if (qText.length < 2 && qDigits.length < 3) return [];
 
-  const query = input.value.trim();
-  const results = searchPassengersAcrossTrips(query);
+      const activeTrip = typeof getActiveTrip === 'function' ? getActiveTrip() : null;
+      const trips = Array.isArray(appState?.trips)
+        ? appState.trips
+        : Object.values(appState?.trips || {});
 
-  if (query.length < 2 && normalizeDigits(query).length < 3) {
-    container.innerHTML = '<p class="text-slate-500">Digite pelo menos 2 caracteres para buscar.</p>';
-    return;
-  }
+      const matches = [];
 
-  if (!results.length) {
-    container.innerHTML = '<p class="text-slate-500">Nenhum agendamento encontrado na viagem atual ou anteriores.</p>';
-    return;
-  }
+      for (const trip of trips) {
+        if (!trip?.reservations) continue;
+        const isCurrent = activeTrip && trip.id === activeTrip.id;
 
-  container.innerHTML = results.map(item => {
-    const badge = item.isCurrent
-      ? '<span class="px-2 py-0.5 text-xs rounded bg-emerald-100 text-emerald-800 font-medium">Viagem atual</span>'
-      : '<span class="px-2 py-0.5 text-xs rounded bg-slate-200 text-slate-700 font-medium">Viagem anterior</span>';
-    const seatStr = String(item.seat).padStart(2, '0');
+        for (const [seatKey, res] of Object.entries(trip.reservations)) {
+          if (!res || res.isDriverSeat) continue;
 
-    return `
-      <div class="p-3 border rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white">
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <strong class="text-slate-900">${escapeHtml(item.name)}</strong>
-            ${badge}
-            <span class="text-xs text-slate-600">Poltrona <strong>${escapeHtml(seatStr)}</strong></span>
+          const nameNorm = normalizeText(res.name);
+          const docDigits = normalizeDigits(res.doc);
+          const phoneDigits = normalizeDigits(res.phone);
+
+          const matchName = qText.length >= 2 && nameNorm.includes(qText);
+          const matchDoc = qDigits.length >= 3 && docDigits.includes(qDigits);
+          const matchPhone = qDigits.length >= 3 && phoneDigits.includes(qDigits);
+
+          if (matchName || matchDoc || matchPhone) {
+            matches.push({
+              tripId: trip.id,
+              tripLabel: trip.date || trip.title || trip.name || 'Viagem',
+              isCurrent,
+              seat: seatKey,
+              name: res.name || 'Sem nome',
+              doc: res.doc || '',
+              phone: res.phone || '',
+              boarding: res.boarding || '',
+              dropoff: res.dropoff || '',
+              attendant: res.attendant || ''
+            });
+          }
+        }
+      }
+
+      matches.sort((a, b) => Number(b.isCurrent) - Number(a.isCurrent) || Number(a.seat) - Number(b.seat));
+      return matches;
+    }
+
+    function renderPassengerSearchResults() {
+      const input = document.getElementById('passenger-search-input');
+      const container = document.getElementById('passenger-search-results');
+      if (!input || !container) return;
+
+      const query = input.value.trim();
+      const results = searchPassengersAcrossTrips(query);
+
+      if (query.length < 2 && normalizeDigits(query).length < 3) {
+        container.innerHTML = '<p class="text-slate-500">Digite pelo menos 2 caracteres para buscar.</p>';
+        return;
+      }
+
+      if (!results.length) {
+        container.innerHTML = '<p class="text-slate-500">Nenhum agendamento encontrado na viagem atual ou anteriores.</p>';
+        return;
+      }
+
+      container.innerHTML = results.map(item => {
+        const badge = item.isCurrent
+          ? '<span class="px-2 py-0.5 text-xs rounded bg-emerald-100 text-emerald-800 font-medium">Viagem atual</span>'
+          : '<span class="px-2 py-0.5 text-xs rounded bg-slate-200 text-slate-700 font-medium">Viagem anterior</span>';
+        const seatStr = String(item.seat).padStart(2, '0');
+
+        return `
+          <div class="p-3 border rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <strong class="text-slate-900">${escapeHtml(item.name)}</strong>
+                ${badge}
+                <span class="text-xs text-slate-600">Poltrona <strong>${escapeHtml(seatStr)}</strong></span>
+              </div>
+              <div class="text-xs text-slate-600 mt-1">
+                ${escapeHtml(item.tripLabel)}
+                ${item.boarding || item.dropoff ? ` • ${escapeHtml(item.boarding)} → ${escapeHtml(item.dropoff)}` : ''}
+                ${item.phone ? ` • Tel: ${escapeHtml(item.phone)}` : ''}
+                ${item.attendant ? ` • Atendente: ${escapeHtml(item.attendant)}` : ''}
+              </div>
+            </div>
+            ${item.isCurrent ? `<button type="button" onclick="closePassengerSearchModal(); openSeatModal('${escapeHtml(String(item.seat))}');" class="px-3 py-1.5 rounded bg-blue-600 text-white text-xs font-medium hover:bg-blue-700 shrink-0 cursor-pointer">Abrir poltrona</button>` : ''}
           </div>
-          <div class="text-xs text-slate-600 mt-1">
-            ${escapeHtml(item.tripLabel)}
-            ${item.boarding || item.dropoff ? ` • ${escapeHtml(item.boarding)} → ${escapeHtml(item.dropoff)}` : ''}
-            ${item.phone ? ` • Tel: ${escapeHtml(item.phone)}` : ''}
-            ${item.attendant ? ` • Atendente: ${escapeHtml(item.attendant)}` : ''}
-          </div>
-        </div>
-        ${item.isCurrent ? `<button type="button" onclick="closePassengerSearchModal(); openSeatModal('${escapeHtml(String(item.seat))}');" class="px-3 py-1.5 rounded bg-blue-600 text-white text-xs font-medium hover:bg-blue-700 shrink-0">Abrir poltrona</button>` : ''}
-      </div>
-    `;
-  }).join('');
-}
-const ROUTE_STOPS_BY_STATE = {
-  BA: [
-    'Umburanas - BA',
-    'Entrada da Lagoa - BA',
-    'Aurora - BA',
-    'Novo Achado - BA',
-    'Barragem - BA',
-    'Mucunã - BA',
-    'Batata - BA',
-    'Jacobina - BA',
-    'Miguel Calmon - BA',
-    'Porto Feliz - BA',
-    'França - BA',
-    'Várzea Nova - BA',
-    'Morro do Chapéu - BA',
-    'América Dourada - BA',
-    'Ipanema - BA',
-    'Trevo de Cafarnaum - BA',
-    'João Dourado - BA',
-    'Irecê - BA',
-    'Central - BA',
-    'Rio Verde - BA',
-    'Xique-Xique - BA',
-    'Barra do Rio Grande - BA'
-  ],
-  MG: [
-    'Araxá - MG',
-    'Perdizes - MG',
-    'Serra do Salitre - MG',
-    'Patos de Minas - MG',
-    'Montes Claros - MG',
-    'Patrocínio - MG',
-    'Trevo da Catiara - MG',
-    'Monte Azul - MG',
-    'Pirapora - MG',
-    'Mato Verde - MG',
-    'Porteirinha - MG',
-    'Espinosa - MG',
-    'Trevão da 040 - MG',
-    'Uberlândia - MG',
-    'Uberaba - MG',
-    'JK - MG'
-  ],
-  SP: [
-    'São Bernardo - SP',
-    'Santo André - SP',
-    'Mauá - SP',
-    'Jacupêssego - SP',
-    'Praça do Forró - SP',
-    'Princesa Isabel - SP',
-    'Editora Abril - SP',
-    'Km 14 da Rodovia Anhanguera - SP',
-    'Morro Doce / Km 24 - SP',
-    'Fazendinha / Km 29 - SP',
-    'Cajamar / Km 39 - SP',
-    'Jundiaí - SP',
-    'Campinas - SP',
-    'Limeira - SP',
-    'Louveira - SP',
-    'Araras - SP',
-    'Sumaré - SP',
-    'Franca - SP',
-    'Brodowski - SP',
-    'Ribeirão Preto - SP'
-  ]
-};
+        `;
+      }).join('');
+    }
 
-function getAllRouteStops() {
-  return [
-    ...ROUTE_STOPS_BY_STATE.BA,
-    ...ROUTE_STOPS_BY_STATE.MG,
-    ...ROUTE_STOPS_BY_STATE.SP
-  ];
-}
-
-function populateBoardingDropoffOptions(selectedBoarding = '', selectedDropoff = '') {
-  const stops = getAllRouteStops();
-  const boardingEl = document.getElementById('form-boarding');
-  const dropoffEl = document.getElementById('form-dropoff');
-
-  // Se for <select>, preenche agrupado por estado na ordem exata
-  const fillSelect = (el, currentValue) => {
-    if (!el || el.tagName !== 'SELECT') return;
-    const base = ['<option value="">Selecione...</option>'];
-    const labels = {
-      BA: 'Bahia (Umburanas → Barra do Rio Grande)',
-      MG: 'Minas Gerais (Araxá → JK)',
-      SP: 'São Paulo (São Bernardo → Ribeirão Preto)'
+    const ROUTE_STOPS_BY_STATE = {
+      BA: [
+        'Umburanas - BA',
+        'Entrada da Lagoa - BA',
+        'Aurora - BA',
+        'Novo Achado - BA',
+        'Barragem - BA',
+        'Mucunã - BA',
+        'Batata - BA',
+        'Jacobina - BA',
+        'Miguel Calmon - BA',
+        'Porto Feliz - BA',
+        'França - BA',
+        'Várzea Nova - BA',
+        'Morro do Chapéu - BA',
+        'América Dourada - BA',
+        'Ipanema - BA',
+        'Trevo de Cafarnaum - BA',
+        'João Dourado - BA',
+        'Irecê - BA',
+        'Central - BA',
+        'Rio Verde - BA',
+        'Xique-Xique - BA',
+        'Barra do Rio Grande - BA'
+      ],
+      MG: [
+        'Araxá - MG',
+        'Perdizes - MG',
+        'Serra do Salitre - MG',
+        'Patos de Minas - MG',
+        'Montes Claros - MG',
+        'Patrocínio - MG',
+        'Trevo da Catiara - MG',
+        'Monte Azul - MG',
+        'Pirapora - MG',
+        'Mato Verde - MG',
+        'Porteirinha - MG',
+        'Espinosa - MG',
+        'Trevão da 040 - MG',
+        'Uberlândia - MG',
+        'Uberaba - MG',
+        'JK - MG'
+      ],
+      SP: [
+        'São Bernardo - SP',
+        'Santo André - SP',
+        'Mauá - SP',
+        'Jacupêssego - SP',
+        'Praça do Forró - SP',
+        'Princesa Isabel - SP',
+        'Editora Abril - SP',
+        'Km 14 da Rodovia Anhanguera - SP',
+        'Morro Doce / Km 24 - SP',
+        'Fazendinha / Km 29 - SP',
+        'Cajamar / Km 39 - SP',
+        'Jundiaí - SP',
+        'Campinas - SP',
+        'Limeira - SP',
+        'Louveira - SP',
+        'Araras - SP',
+        'Sumaré - SP',
+        'Franca - SP',
+        'Brodowski - SP',
+        'Ribeirão Preto - SP'
+      ]
     };
-    const grouped = Object.entries(ROUTE_STOPS_BY_STATE).map(([uf, cities]) => {
-      const opts = cities
-        .map(city => `<option value="${escapeHtml(city)}">${escapeHtml(city)}</option>`)
-        .join('');
-      return `<optgroup label="${labels[uf] || uf}">${opts}</optgroup>`;
-    });
-    el.innerHTML = base.concat(grouped).join('');
 
-    // Mantém valor antigo se a reserva já tiver um local digitado diferente
-    if (currentValue && !stops.includes(currentValue)) {
-      el.insertAdjacentHTML(
-        'beforeend',
-        `<option value="${escapeHtml(currentValue)}">${escapeHtml(currentValue)}</option>`
-      );
-    }
-    el.value = currentValue || '';
-  };
-
-  fillSelect(boardingEl, selectedBoarding);
-  fillSelect(dropoffEl, selectedDropoff);
-
-  // Se for <input type="text">, cria/atualiza um datalist com sugestões na ordem
-  let datalist = document.getElementById('route-stops-list');
-  if ((boardingEl && boardingEl.tagName === 'INPUT') || (dropoffEl && dropoffEl.tagName === 'INPUT')) {
-    if (!datalist) {
-      datalist = document.createElement('datalist');
-      datalist.id = 'route-stops-list';
-      document.body.appendChild(datalist);
-    }
-    datalist.innerHTML = stops
-      .map(city => `<option value="${escapeHtml(city)}"></option>`)
-      .join('');
-
-    if (boardingEl && boardingEl.tagName === 'INPUT') {
-      boardingEl.setAttribute('list', 'route-stops-list');
-    }
-    if (dropoffEl && dropoffEl.tagName === 'INPUT') {
-      dropoffEl.setAttribute('list', 'route-stops-list');
-    }
-  }
-}
-    function parseTimeToMinutes(raw) {
-  if (!raw) return null;
-  const match = String(raw).match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-  if (!match) return null;
-  return Number(match[1]) * 60 + Number(match[2]);
-}
-
-function getBoardingTimeMinutes(res, tripStartMinutes = null) {
-  const raw = [
-    res?.boardingTime,
-    res?.departureTime,
-    res?.time,
-    res?.boarding,
-    res?.notes
-  ]
-    .filter(Boolean)
-    .join(' ');
-
-  const mins = parseTimeToMinutes(raw);
-  if (mins === null) return null;
-
-  if (tripStartMinutes !== null && mins < tripStartMinutes - 180) {
-    return mins + 1440;
-  }
-  return mins;
-}
-
-function getNormalizedBoardingList(trip, stateFilter = 'ALL') {
-  const reservations = trip?.reservations || {};
-  const orderedStops =
-    stateFilter === 'BA'
-      ? ROUTE_STOPS_BY_STATE.BA
-      : stateFilter === 'SP_MG'
-      ? [...ROUTE_STOPS_BY_STATE.SP, ...ROUTE_STOPS_BY_STATE.MG]
-      : stateFilter === 'MG'
-      ? ROUTE_STOPS_BY_STATE.MG
-      : stateFilter === 'SP'
-      ? ROUTE_STOPS_BY_STATE.SP
-      : getAllRouteStops();
-
-  const stopIndexMap = new Map();
-  orderedStops.forEach((s, idx) => {
-    stopIndexMap.set(normalizeText(s), idx);
-    stopIndexMap.set(normalizeText(s.replace(/\s*-\s*(BA|MG|SP)$/i, '')), idx);
-  });
-
-  const tripStartMinutes = parseTimeToMinutes(
-    trip?.departureTime || trip?.startTime || trip?.label || ''
-  );
-
-  const groups = new Map();
-  const occupiedSeats = new Set();
-
-  Object.entries(reservations).forEach(([seatKey, res]) => {
-    if (!res || res.isDriverSeat) return;
-    const seatNum = Number(res.seat || seatKey);
-    if (!Number.isNaN(seatNum)) occupiedSeats.add(seatNum);
-
-    const rawBoarding = (res.boarding || 'Sem local informado').trim();
-    const normBoarding = normalizeText(rawBoarding);
-    const normNoUf = normalizeText(rawBoarding.replace(/\s*-\s*(BA|MG|SP)$/i, ''));
-    const isKnownStop = stopIndexMap.has(normBoarding) || stopIndexMap.has(normNoUf);
-    const resTime = getBoardingTimeMinutes(res, tripStartMinutes);
-
-    if (stateFilter !== 'ALL' && !isKnownStop) {
-      return;
+    function getAllRouteStops() {
+      return [
+        ...ROUTE_STOPS_BY_STATE.BA,
+        ...ROUTE_STOPS_BY_STATE.MG,
+        ...ROUTE_STOPS_BY_STATE.SP
+      ];
     }
 
-    const displayStop = rawBoarding.replace(/\s*-\s*(BA|MG|SP)$/i, '');
-    const order = isKnownStop
-      ? (stopIndexMap.get(normBoarding) ?? stopIndexMap.get(normNoUf))
-      : resTime !== null
-      ? 5000
-      : 9999;
+    function populateBoardingDropoffOptions(selectedBoarding = '', selectedDropoff = '') {
+      const stops = getAllRouteStops();
+      const boardingEl = document.getElementById('form-boarding');
+      const dropoffEl = document.getElementById('form-dropoff');
 
-    if (!groups.has(displayStop)) {
-      groups.set(displayStop, {
-        label: isKnownStop ? displayStop : `${displayStop} (fora da rota)`,
-        order,
-        timeMinutes: resTime,
-        passengers: []
-      });
-    } else {
-      const current = groups.get(displayStop);
-      if (resTime !== null) {
-        current.timeMinutes =
-          current.timeMinutes === null ? resTime : Math.min(current.timeMinutes, resTime);
-        if (!isKnownStop && current.order === 9999) current.order = 5000;
+      const fillSelect = (el, currentValue) => {
+        if (!el || el.tagName !== 'SELECT') return;
+        const base = ['<option value="">Selecione...</option>'];
+        const labels = {
+          BA: 'Bahia (Umburanas → Barra do Rio Grande)',
+          MG: 'Minas Gerais (Araxá → JK)',
+          SP: 'São Paulo (São Bernardo → Ribeirão Preto)'
+        };
+        const grouped = Object.entries(ROUTE_STOPS_BY_STATE).map(([uf, cities]) => {
+          const opts = cities
+            .map(city => `<option value="${escapeHtml(city)}">${escapeHtml(city)}</option>`)
+            .join('');
+          return `<optgroup label="${labels[uf] || uf}">${opts}</optgroup>`;
+        });
+        el.innerHTML = base.concat(grouped).join('');
+
+        if (currentValue && !stops.includes(currentValue)) {
+          el.insertAdjacentHTML(
+            'beforeend',
+            `<option value="${escapeHtml(currentValue)}">${escapeHtml(currentValue)}</option>`
+          );
+        }
+        el.value = currentValue || '';
+      };
+
+      fillSelect(boardingEl, selectedBoarding);
+      fillSelect(dropoffEl, selectedDropoff);
+
+      let datalist = document.getElementById('route-stops-list');
+      if ((boardingEl && boardingEl.tagName === 'INPUT') || (dropoffEl && dropoffEl.tagName === 'INPUT')) {
+        if (!datalist) {
+          datalist = document.createElement('datalist');
+          datalist.id = 'route-stops-list';
+          document.body.appendChild(datalist);
+        }
+        datalist.innerHTML = stops
+          .map(city => `<option value="${escapeHtml(city)}"></option>`)
+          .join('');
+
+        if (boardingEl && boardingEl.tagName === 'INPUT') {
+          boardingEl.setAttribute('list', 'route-stops-list');
+        }
+        if (dropoffEl && dropoffEl.tagName === 'INPUT') {
+          dropoffEl.setAttribute('list', 'route-stops-list');
+        }
       }
     }
 
-    groups.get(displayStop).passengers.push({ ...res, seat: seatNum });
-  });
-
-  const sortedGroups = Array.from(groups.values()).sort((a, b) => {
-    if (a.order !== b.order) return a.order - b.order;
-    if (a.timeMinutes !== null && b.timeMinutes !== null) {
-      return a.timeMinutes - b.timeMinutes;
+    function parseTimeToMinutes(raw) {
+      if (!raw) return null;
+      const match = String(raw).match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+      if (!match) return null;
+      return Number(match[1]) * 60 + Number(match[2]);
     }
-    if (a.timeMinutes !== null) return -1;
-    if (b.timeMinutes !== null) return 1;
-    return a.label.localeCompare(b.label, 'pt-BR');
-  });
 
-  sortedGroups.forEach(g => g.passengers.sort((a, b) => a.seat - b.seat));
+    function getBoardingTimeMinutes(res, tripStartMinutes = null) {
+      const raw = [
+        res?.boardingTime,
+        res?.departureTime,
+        res?.time,
+        res?.boarding,
+        res?.notes
+      ]
+        .filter(Boolean)
+        .join(' ');
 
-  const totalSeats = Number(trip?.seatsCount || trip?.totalSeats || trip?.seatCount || 46);
-  const freeSeats = [];
-  for (let i = 1; i <= totalSeats; i++) {
-    if (!occupiedSeats.has(i)) freeSeats.push(i);
-  }
+      const mins = parseTimeToMinutes(raw);
+      if (mins === null) return null;
 
-  return { sortedGroups, freeSeats };
-}
+      if (tripStartMinutes !== null && mins < tripStartMinutes - 180) {
+        return mins + 1440;
+      }
+      return mins;
+    }
 
-function formatPaymentTag(res) {
-  const status = normalizeText(res.paymentStatus || res.status || res.payment || '');
-  const total = Number(res.price ?? res.totalValue ?? res.value ?? 0);
-  const paid = Number(res.paidAmount ?? res.amountPaid ?? 0);
-  const explicitRemaining = res.remainingAmount ?? res.pendingAmount;
+    function getNormalizedBoardingList(trip, stateFilter = 'ALL') {
+      const reservations = trip?.reservations || {};
+      const orderedStops =
+        stateFilter === 'BA'
+          ? ROUTE_STOPS_BY_STATE.BA
+          : stateFilter === 'SP_MG'
+          ? [...ROUTE_STOPS_BY_STATE.SP, ...ROUTE_STOPS_BY_STATE.MG]
+          : stateFilter === 'MG'
+          ? ROUTE_STOPS_BY_STATE.MG
+          : stateFilter === 'SP'
+          ? ROUTE_STOPS_BY_STATE.SP
+          : getAllRouteStops();
 
-  const remaining =
-    explicitRemaining !== undefined && explicitRemaining !== null && explicitRemaining !== ''
-      ? Math.max(0, Number(explicitRemaining))
-      : total > 0
-      ? Math.max(0, total - paid)
-      : 0;
-
-  const isExplicitPartial =
-    status.includes('parcial') ||
-    status.includes('50') ||
-    status.includes('sinal') ||
-    status.includes('metade') ||
-    res.isPartial === true;
-
-  // 1. Se há saldo restante positivo ou status parcial explícito, nunca marcar como "Pg"
-  if (remaining > 0.01 || isExplicitPartial) {
-    const amountToCharge =
-      remaining > 0.01 ? remaining : total > 0 ? total / 2 : 0;
-
-    if (amountToCharge > 0) {
-      const valStr = amountToCharge.toLocaleString('pt-BR', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+      const stopIndexMap = new Map();
+      orderedStops.forEach((s, idx) => {
+        stopIndexMap.set(normalizeText(s), idx);
+        stopIndexMap.set(normalizeText(s.replace(/\s*-\s*(BA|MG|SP)$/i, '')), idx);
       });
-      return { text: `Cobrar ${valStr}`, type: 'partial' };
+
+      const tripStartMinutes = parseTimeToMinutes(
+        trip?.departureTime || trip?.startTime || trip?.label || ''
+      );
+
+      const groups = new Map();
+      const occupiedSeats = new Set();
+
+      Object.entries(reservations).forEach(([seatKey, res]) => {
+        if (!res || res.isDriverSeat) return;
+        const seatNum = Number(res.seat || seatKey);
+        if (!Number.isNaN(seatNum)) occupiedSeats.add(seatNum);
+
+        const rawBoarding = (res.boarding || 'Sem local informado').trim();
+        const normBoarding = normalizeText(rawBoarding);
+        const normNoUf = normalizeText(rawBoarding.replace(/\s*-\s*(BA|MG|SP)$/i, ''));
+        const isKnownStop = stopIndexMap.has(normBoarding) || stopIndexMap.has(normNoUf);
+        const resTime = getBoardingTimeMinutes(res, tripStartMinutes);
+
+        if (stateFilter !== 'ALL' && !isKnownStop) {
+          return;
+        }
+
+        const displayStop = rawBoarding.replace(/\s*-\s*(BA|MG|SP)$/i, '');
+        const order = isKnownStop
+          ? (stopIndexMap.get(normBoarding) ?? stopIndexMap.get(normNoUf))
+          : resTime !== null
+          ? 5000
+          : 9999;
+
+        if (!groups.has(displayStop)) {
+          groups.set(displayStop, {
+            label: isKnownStop ? displayStop : `${displayStop} (fora da rota)`,
+            order,
+            timeMinutes: resTime,
+            passengers: []
+          });
+        } else {
+          const current = groups.get(displayStop);
+          if (resTime !== null) {
+            current.timeMinutes =
+              current.timeMinutes === null ? resTime : Math.min(current.timeMinutes, resTime);
+            if (!isKnownStop && current.order === 9999) current.order = 5000;
+          }
+        }
+
+        groups.get(displayStop).passengers.push({ ...res, seat: seatNum });
+      });
+
+      const sortedGroups = Array.from(groups.values()).sort((a, b) => {
+        if (a.order !== b.order) return a.order - b.order;
+        if (a.timeMinutes !== null && b.timeMinutes !== null) {
+          return a.timeMinutes - b.timeMinutes;
+        }
+        if (a.timeMinutes !== null) return -1;
+        if (b.timeMinutes !== null) return 1;
+        return a.label.localeCompare(b.label, 'pt-BR');
+      });
+
+      sortedGroups.forEach(g => g.passengers.sort((a, b) => a.seat - b.seat));
+
+      const totalSeats = Number(trip?.seatsCount || trip?.totalSeats || trip?.seatCount || 46);
+      const freeSeats = [];
+      for (let i = 1; i <= totalSeats; i++) {
+        if (!occupiedSeats.has(i)) freeSeats.push(i);
+      }
+
+      return { sortedGroups, freeSeats };
     }
-    return { text: 'Cobrar', type: 'partial' };
-  }
 
-  // 2. Só marca "Pg" se realmente estiver quitado
-  const isExplicitPaid =
-    status.includes('pago') ||
-    status === 'pg' ||
-    status.includes('quitad') ||
-    res.isPaid === true;
+    function formatPaymentTag(res) {
+      const status = normalizeText(res.paymentStatus || res.status || res.payment || '');
+      const total = Number(res.price ?? res.totalValue ?? res.value ?? 0);
+      const paid = Number(res.paidAmount ?? res.amountPaid ?? 0);
+      const explicitRemaining = res.remainingAmount ?? res.pendingAmount;
 
-  if (isExplicitPaid || (total > 0 && paid >= total)) {
-    return { text: 'Pg', type: 'paid' };
-  }
+      const remaining =
+        explicitRemaining !== undefined && explicitRemaining !== null && explicitRemaining !== ''
+          ? Math.max(0, Number(explicitRemaining))
+          : total > 0
+          ? Math.max(0, total - paid)
+          : 0;
 
-  return { text: '', type: 'unpaid' };
-}
-    
-function printBoardingListByState(stateFilter = 'ALL') {
-  const trip = getActiveTrip();
-  if (!trip) {
-    showToast('Nenhuma viagem selecionada.', 'error');
-    return;
-  }
+      const isExplicitPartial =
+        status.includes('parcial') ||
+        status.includes('50') ||
+        status.includes('sinal') ||
+        status.includes('metade') ||
+        res.isPartial === true;
 
-  const { sortedGroups, freeSeats } = getNormalizedBoardingList(trip, stateFilter);
-  const ufTitles = {
-    ALL: 'Todos os Estados',
-    BA: 'Bahia',
-    SP_MG: 'São Paulo e Minas Gerais',
-    MG: 'Minas Gerais',
-    SP: 'São Paulo'
-  };
-  const ufSubtitles = {
-    ALL: 'Embarques por Ordem de Localidade',
-    BA: 'Rota: Umburanas → Barra do Rio Grande',
-    SP_MG: 'Embarques por Ordem de Localidade',
-    MG: 'Rota: Araxá → JK',
-    SP: 'Rota: São Bernardo → Ribeirão Preto'
-  };
+      if (remaining > 0.01 || isExplicitPartial) {
+        const amountToCharge =
+          remaining > 0.01 ? remaining : total > 0 ? total / 2 : 0;
 
-  const groupsHtml = sortedGroups.length
-    ? sortedGroups
-        .map(group => {
-          const paxHtml = group.passengers
-            .map(res => {
-              const pay = formatPaymentTag(res);
-              const notes = [];
-              if (res.hasLap || res.lapChild) notes.push('Criança de colo');
-              if (res.excessLuggage || res.hasExcess) notes.push('Excesso');
-              if (res.notes) notes.push(res.notes);
+        if (amountToCharge > 0) {
+          const valStr = amountToCharge.toLocaleString('pt-BR', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          });
+          return { text: `Cobrar ${valStr}`, type: 'partial' };
+        }
+        return { text: 'Cobrar', type: 'partial' };
+      }
+
+      const isExplicitPaid =
+        status.includes('pago') ||
+        status === 'pg' ||
+        status.includes('quitad') ||
+        res.isPaid === true;
+
+      if (isExplicitPaid || (total > 0 && paid >= total)) {
+        return { text: 'Pg', type: 'paid' };
+      }
+
+      return { text: '', type: 'unpaid' };
+    }
+
+    function printBoardingListByState(stateFilter = 'ALL') {
+      const trip = getActiveTrip();
+      if (!trip) {
+        showToast('Nenhuma viagem selecionada.', 'error');
+        return;
+      }
+
+      const { sortedGroups, freeSeats } = getNormalizedBoardingList(trip, stateFilter);
+      const ufTitles = {
+        ALL: 'Todos os Estados',
+        BA: 'Bahia',
+        SP_MG: 'São Paulo e Minas Gerais',
+        MG: 'Minas Gerais',
+        SP: 'São Paulo'
+      };
+      const ufSubtitles = {
+        ALL: 'Embarques por Ordem de Localidade',
+        BA: 'Rota: Umburanas → Barra do Rio Grande',
+        SP_MG: 'Embarques por Ordem de Localidade',
+        MG: 'Rota: Araxá → JK',
+        SP: 'Rota: São Bernardo → Ribeirão Preto'
+      };
+
+      const groupsHtml = sortedGroups.length
+        ? sortedGroups
+            .map(group => {
+              const paxHtml = group.passengers
+                .map(res => {
+                  const pay = formatPaymentTag(res);
+                  const notes = [];
+                  if (res.hasLap || res.lapChild || res.lapChildName) notes.push('Criança de colo');
+                  if (res.excessLuggage || res.hasExcess) notes.push('Excesso');
+                  if (res.notes) notes.push(res.notes);
+
+                  return `
+                    <div class="pax-item">
+                      <span class="seat-circle">${escapeHtml(String(res.seat))}</span>
+                      <div class="pax-info">
+                        ${pay.type === 'paid' ? '<div class="pay-pg">Pg</div>' : ''}
+                        <div class="pax-name">${escapeHtml(res.name || '')}</div>
+                        ${pay.type === 'partial' ? `<div class="pay-cobrar">${escapeHtml(pay.text)}</div>` : ''}
+                        ${notes.length ? `<div class="pax-notes">${escapeHtml(notes.join(' • '))}</div>` : ''}
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('');
 
               return `
-                <div class="pax-item">
-                  <span class="seat-circle">${escapeHtml(String(res.seat))}</span>
-                  <div class="pax-info">
-                    ${pay.type === 'paid' ? '<div class="pay-pg">Pg</div>' : ''}
-                    <div class="pax-name">${escapeHtml(res.name || '')}</div>
-                    ${pay.type === 'partial' ? `<div class="pay-cobrar">${escapeHtml(pay.text)}</div>` : ''}
-                    ${notes.length ? `<div class="pax-notes">${escapeHtml(notes.join(' • '))}</div>` : ''}
-                  </div>
+                <div class="stop-block">
+                  <div class="stop-title">${escapeHtml(group.label)}</div>
+                  <div class="pax-grid">${paxHtml}</div>
                 </div>
               `;
             })
-            .join('');
+            .join('')
+        : '<p style="color:#64748b;">Nenhum passageiro encontrado para este filtro.</p>';
 
-          return `
-            <div class="stop-block">
-              <div class="stop-title">${escapeHtml(group.label)}</div>
-              <div class="pax-grid">${paxHtml}</div>
-            </div>
-          `;
-        })
-        .join('')
-    : '<p style="color:#64748b;">Nenhum passageiro encontrado para este filtro.</p>';
-
- const compactFreeSeats = (() => {
-    if (!freeSeats.length) return '';
-    const ranges = [];
-    let start = freeSeats[0];
-    let prev = freeSeats[0];
-    for (let i = 1; i <= freeSeats.length; i++) {
-      const cur = freeSeats[i];
-      if (cur === prev + 1) {
-        prev = cur;
-      } else {
-        ranges.push(start === prev ? `P. ${start}` : `P. ${start}–${prev}`);
-        start = cur;
-        prev = cur;
-      }
-    }
-    return ranges.join(', ');
-  })();
-
-  const freeSeatsHtml = freeSeats.length
-    ? `<div class="free-seats">
-        <div class="free-title">Poltronas Livres (${freeSeats.length})</div>
-        <div class="free-list">${escapeHtml(compactFreeSeats)}</div>
-      </div>`
-    : '<div class="free-seats"><div class="free-title">Ônibus lotado (0 poltronas livres)</div></div>';
-
-  const win = window.open('', '_blank', 'width=960,height=740');
-  win.document.write(`
-    <!DOCTYPE html>
-    <html lang="pt-BR">
-    <head>
-      <meta charset="UTF-8" />
-      <title>Lista de Embarque - ${escapeHtml(trip.route || trip.label || 'Viagem')}</title>
-      <style>
-        * { box-sizing: border-box; font-family: "Calibri", Arial, sans-serif; }
-        body { margin: 14px; color: #111827; background: #fff; }
-        .sheet-header {
-          border-bottom: 2px solid #111827;
-          padding-bottom: 6px;
-          margin-bottom: 12px;
-          text-align: center;
-        }
-        h1 { font-size: 17px; margin: 0 0 2px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .sub { font-size: 11.5px; color: #374151; }
-        .stop-block {
-          margin-bottom: 12px;
-          border: 1px solid #d1d5db;
-          border-radius: 4px;
-          padding: 6px 8px;
-          break-inside: avoid;
-        }
-        .stop-title {
-          display: inline-block;
-          font-weight: 700;
-          font-size: 13px;
-          background: #fef08a;
-          padding: 1px 8px;
-          border: 1px solid #eab308;
-          margin-bottom: 6px;
-        }
-        .pax-grid {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 0;
-        }
-        .pax-item {
-          display: flex;
-          align-items: flex-start;
-          gap: 7px;
-          padding: 5px 8px;
-          border-right: 1px dashed #9ca3af;
-          border-bottom: 1px dashed #e5e7eb;
-        }
-        .pax-item:nth-child(3n) { border-right: none; }
-        .seat-circle {
-          min-width: 25px;
-          height: 25px;
-          border: 1.8px solid #111827;
-          border-radius: 999px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-weight: 700;
-          font-size: 11.5px;
-          margin-top: 2px;
-          background: #fff;
-        }
-        .pax-info { line-height: 1.18; min-width: 0; }
-        .pay-pg { font-size: 9.5px; font-weight: 700; color: #15803d; text-transform: uppercase; }
-        .pax-name { font-size: 12px; font-weight: 700; word-break: break-word; }
-        .pay-cobrar { font-size: 10px; font-weight: 700; color: #b91c1c; margin-top: 1px; }
-        .pax-notes { font-size: 9.5px; color: #374151; margin-top: 1px; }
-        .free-seats {
-          margin-top: 12px;
-          padding: 7px 9px;
-          border-top: 2px solid #111827;
-          background: #f9fafb;
-          break-inside: avoid;
-        }
-        .free-title {
-          display: inline-block;
-          background: #fef08a;
-          border: 1px solid #eab308;
-          font-weight: 700;
-          font-size: 11.5px;
-          padding: 1px 7px;
-          margin-bottom: 4px;
-        }
-        .free-list { font-size: 11px; line-height: 1.45; color: #1f2937; }
-        @media print {
-          body { margin: 7mm; }
-          .no-print { display: none; }
-          .pax-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-          .pax-item { border-right: 1px dashed #9ca3af; }
-          .pax-item:nth-child(3n) { border-right: 1px dashed #9ca3af; }
-          .pax-item:nth-child(4n) { border-right: none; }
-        }
-      </style>
-    </head>
-    <body>
-      <div class="no-print" style="margin-bottom:10px;text-align:right;">
-        <button onclick="window.print()" style="padding:6px 12px;font-weight:bold;cursor:pointer;">Imprimir / Salvar PDF</button>
-      </div>
-      <div class="sheet-header">
-        <h1>Lista de Embarque — ${escapeHtml((ufTitles[stateFilter] || 'Todos').toUpperCase())}</h1>
-        <div class="sub">${escapeHtml(ufSubtitles[stateFilter] || '')}${trip.route ? ' • ' + escapeHtml(trip.route) : ''}${trip.date ? ' • ' + formatDateBR(trip.date) : ''}</div>
-      </div>
-      ${groupsHtml}
-      ${freeSeatsHtml}
-      <script>window.onload = () => window.print();<\/script>
-    </body>
-    </html>
-  `);
-  win.document.close();
-}
-    
-    function persistSeatForm() {
-  const name = document.getElementById('form-name').value.trim();
-  const boarding = document.getElementById('form-boarding').value.trim();
-  const dropoff = document.getElementById('form-dropoff').value.trim();
-
-  if (!name || !boarding || !dropoff) {
-    showToast('Preencha Nome, Embarque e Destino.', 'error');
-    return null;
-  }
-
-  const trip = getActiveTrip();
-  const data = collectSeatFormData();
-  const dup = findDuplicatePassenger(trip, data);
-
-  if (dup) {
-    const dupSeat = String(dup.seat).padStart(2, '0');
-    const dupAtt = dup.attendant || 'outro atendente';
-
-    // Se já existe o mesmo documento (RG/CPF) preenchido, bloqueia de vez
-    if (dup.matchType === 'doc') {
-      showToast(
-        `Bloqueado: RG/CPF já lançado na poltrona ${dupSeat} (${dup.name}) por ${dupAtt}.`,
-        'error'
-      );
-      return null;
-    }
-
-    // Se bateu só Nome ou Telefone, pede confirmação antes de gravar
-    if (!window.__skipDupCheckOnce) {
-      openConfirmModal(
-        'Possível passageiro duplicado',
-        `<strong>${escapeHtml(dup.name)}</strong> já está na <strong>poltrona ${dupSeat}</strong> (lançado por <strong>${escapeHtml(dupAtt)}</strong>). Deseja marcar mesmo assim na poltrona <strong>${String(data.seat).padStart(2, '0')}</strong>?`,
-        () => {
-          window.__skipDupCheckOnce = true;
-          const saved = persistSeatForm();
-          window.__skipDupCheckOnce = false;
-          if (saved) {
-            closeSeatModal();
-            showToast(
-              `Poltrona ${String(saved.seat).padStart(2, '0')} salva por ${saved.attendant}!`,
-              'success'
-            );
+      const compactFreeSeats = (() => {
+        if (!freeSeats.length) return '';
+        const ranges = [];
+        let start = freeSeats[0];
+        let prev = freeSeats[0];
+        for (let i = 1; i <= freeSeats.length; i++) {
+          const cur = freeSeats[i];
+          if (cur === prev + 1) {
+            prev = cur;
+          } else {
+            ranges.push(start === prev ? `P. ${start}` : `P. ${start}–${prev}`);
+            start = cur;
+            prev = cur;
           }
         }
-      );
-      return null;
+        return ranges.join(', ');
+      })();
+
+      const freeSeatsHtml = freeSeats.length
+        ? `<div class="free-seats">
+            <div class="free-title">Poltronas Livres (${freeSeats.length})</div>
+            <div class="free-list">${escapeHtml(compactFreeSeats)}</div>
+          </div>`
+        : '<div class="free-seats"><div class="free-title">Ônibus lotado (0 poltronas livres)</div></div>';
+
+      const win = window.open('', '_blank', 'width=960,height=740');
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Lista de Embarque - ${escapeHtml(trip.route || trip.label || 'Viagem')}</title>
+          <style>
+            * { box-sizing: border-box; font-family: "Calibri", Arial, sans-serif; }
+            body { margin: 14px; color: #111827; background: #fff; }
+            .sheet-header {
+              border-bottom: 2px solid #111827;
+              padding-bottom: 6px;
+              margin-bottom: 12px;
+              text-align: center;
+            }
+            h1 { font-size: 17px; margin: 0 0 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+            .sub { font-size: 11.5px; color: #374151; }
+            .stop-block {
+              margin-bottom: 12px;
+              border: 1px solid #d1d5db;
+              border-radius: 4px;
+              padding: 6px 8px;
+              break-inside: avoid;
+            }
+            .stop-title {
+              display: inline-block;
+              font-weight: 700;
+              font-size: 13px;
+              background: #fef08a;
+              padding: 1px 8px;
+              border: 1px solid #eab308;
+              margin-bottom: 6px;
+            }
+            .pax-grid {
+              display: grid;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+              gap: 0;
+            }
+            .pax-item {
+              display: flex;
+              align-items: flex-start;
+              gap: 7px;
+              padding: 5px 8px;
+              border-right: 1px dashed #9ca3af;
+              border-bottom: 1px dashed #e5e7eb;
+            }
+            .pax-item:nth-child(3n) { border-right: none; }
+            .seat-circle {
+              min-width: 25px;
+              height: 25px;
+              border: 1.8px solid #111827;
+              border-radius: 999px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-weight: 700;
+              font-size: 11.5px;
+              margin-top: 2px;
+              background: #fff;
+            }
+            .pax-info { line-height: 1.18; min-width: 0; }
+            .pay-pg { font-size: 9.5px; font-weight: 700; color: #15803d; text-transform: uppercase; }
+            .pax-name { font-size: 12px; font-weight: 700; word-break: break-word; }
+            .pay-cobrar { font-size: 10px; font-weight: 700; color: #b91c1c; margin-top: 1px; }
+            .pax-notes { font-size: 9.5px; color: #374151; margin-top: 1px; }
+            .free-seats {
+              margin-top: 12px;
+              padding: 7px 9px;
+              border-top: 2px solid #111827;
+              background: #f9fafb;
+              break-inside: avoid;
+            }
+            .free-title {
+              display: inline-block;
+              background: #fef08a;
+              border: 1px solid #eab308;
+              font-weight: 700;
+              font-size: 11.5px;
+              padding: 1px 7px;
+              margin-bottom: 4px;
+            }
+            .free-list { font-size: 11px; line-height: 1.45; color: #1f2937; }
+            @media print {
+              body { margin: 7mm; }
+              .no-print { display: none; }
+              .pax-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+              .pax-item { border-right: 1px dashed #9ca3af; }
+              .pax-item:nth-child(3n) { border-right: 1px dashed #9ca3af; }
+              .pax-item:nth-child(4n) { border-right: none; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="no-print" style="margin-bottom:10px;text-align:right;">
+            <button onclick="window.print()" style="padding:6px 12px;font-weight:bold;cursor:pointer;">Imprimir / Salvar PDF</button>
+          </div>
+          <div class="sheet-header">
+            <h1>Lista de Embarque — ${escapeHtml((ufTitles[stateFilter] || 'Todos').toUpperCase())}</h1>
+            <div class="sub">${escapeHtml(ufSubtitles[stateFilter] || '')}${trip.route ? ' • ' + escapeHtml(trip.route) : ''}${trip.date ? ' • ' + formatDateBR(trip.date) : ''}</div>
+          </div>
+          ${groupsHtml}
+          ${freeSeatsHtml}
+          <script>window.onload = () => window.print();<\/script>
+        </body>
+        </html>
+      `);
+      win.document.close();
     }
-  }
 
-  if (!trip.reservations) trip.reservations = {};
-  trip.reservations[data.seat] = data;
+    function persistSeatForm() {
+      const name = document.getElementById('form-name').value.trim();
+      const boarding = document.getElementById('form-boarding').value.trim();
+      const dropoff = document.getElementById('form-dropoff').value.trim();
 
-  appState.settings.activeAttendant = data.attendant;
-  saveState();
-  applySettingsToUI();
-  renderAll();
-  return data;
-}
-    
+      if (!name || !boarding || !dropoff) {
+        showToast('Preencha Nome, Embarque e Destino.', 'error');
+        return null;
+      }
+
+      const trip = getActiveTrip();
+      const data = collectSeatFormData();
+      const dup = findDuplicatePassenger(trip, data);
+
+      if (dup) {
+        const dupSeat = String(dup.seat).padStart(2, '0');
+        const dupAtt = dup.attendant || 'outro atendente';
+
+        if (dup.matchType === 'doc') {
+          showToast(
+            `Bloqueado: RG/CPF já lançado na poltrona ${dupSeat} (${dup.name}) por ${dupAtt}.`,
+            'error'
+          );
+          return null;
+        }
+
+        if (!window.__skipDupCheckOnce) {
+          openConfirmModal(
+            'Possível passageiro duplicado',
+            `<strong>${escapeHtml(dup.name)}</strong> já está na <strong>poltrona ${dupSeat}</strong> (lançado por <strong>${escapeHtml(dupAtt)}</strong>). Deseja marcar mesmo assim na poltrona <strong>${String(data.seat).padStart(2, '0')}</strong>?`,
+            () => {
+              window.__skipDupCheckOnce = true;
+              const saved = persistSeatForm();
+              window.__skipDupCheckOnce = false;
+              if (saved) {
+                closeSeatModal();
+                showToast(
+                  `Poltrona ${String(saved.seat).padStart(2, '0')} salva por ${saved.attendant}!`,
+                  'success'
+                );
+              }
+            }
+          );
+          return null;
+        }
+      }
+
+      if (!trip.reservations) trip.reservations = {};
+      trip.reservations[data.seat] = data;
+
+      appState.settings.activeAttendant = data.attendant;
+      saveState();
+      applySettingsToUI();
+      renderAll();
+      return data;
+    }
 
     function saveSeatReservation(event) {
       event.preventDefault();
@@ -2517,16 +2551,18 @@ function printBoardingListByState(stateFilter = 'ALL') {
       if (!res || res.isDriverSeat) return;
 
       const template = appState.settings.waTemplate || DEFAULT_WA_TEMPLATE;
+      const payLabel = getPaymentLabel(res);
       const msg = template
         .replace(/\{agencia\}/g, appState.settings.agencyName)
         .replace(/\{passageiro\}/g, res.name)
         .replace(/\{poltrona\}/g, String(res.seat).padStart(2, '0'))
         .replace(/\{viagem\}/g, trip.route)
         .replace(/\{data\}/g, formatDateBR(trip.date))
-       .replace(/\{hora\}/g, res.boardingTime || trip.time)
+        .replace(/\{hora\}/g, res.boardingTime || trip.time)
         .replace(/\{embarque\}/g, res.boarding)
         .replace(/\{destino\}/g, res.dropoff)
-        .replace(/\{pagamento\}/g, getPaymentLabel(res))
+        .replace(/\{pagamento\}/g, payLabel)
+        .replace(/\{situacaoPagamento\}/g, payLabel)
         .replace(/\{atendente\}/g, res.attendant || appState.settings.activeAttendant);
 
       const digits = (res.phone || '').replace(/\D/g, '');
@@ -2803,11 +2839,10 @@ function printBoardingListByState(stateFilter = 'ALL') {
       doc.setFontSize(9.5);
       doc.text('DADOS DO PASSAGEIRO', 10, y);
       y += 5;
-doc.setFillColor(255, 255, 255); 
-doc.setDrawColor(0, 0, 0);       
-doc.roundedRect(10, y, 128, 38, 2, 2, 'FD');
-doc.setTextColor(0, 0, 0);       
-      
+      doc.setFillColor(255, 255, 255);
+      doc.setDrawColor(0, 0, 0);
+      doc.roundedRect(10, y, 128, 38, 2, 2, 'FD');
+      doc.setTextColor(0, 0, 0);
 
       doc.setFont('helvetica', 'bold');
       doc.text('Passageiro:', 14, y + 6);
@@ -2839,6 +2874,19 @@ doc.setTextColor(0, 0, 0);
       doc.setFont('helvetica', 'normal');
       doc.text(getPaymentLabel(res), 35, y + 30);
 
+      const members = getGroupMembers(trip.reservations, seatNum);
+      const companions = members
+        .filter(m => String(m.seat) !== String(seatNum))
+        .map(m => `${m.seat} (${m.name || 'Sem nome'})`)
+        .join(', ');
+
+      if (companions) {
+        doc.setFont('helvetica', 'bold');
+        doc.text('Acompanhantes:', 14, y + 36);
+        doc.setFont('helvetica', 'normal');
+        doc.text(doc.splitTextToSize(companions, 88)[0], 42, y + 36);
+      }
+
       if (res.ageGroup === 'Adulto + Criança de Colo' || res.lapChildName) {
         y += 43;
         doc.setFillColor(253, 242, 248);
@@ -2853,25 +2901,14 @@ doc.setTextColor(0, 0, 0);
         }
         doc.setTextColor(15, 23, 42);
       }
-const members = getGroupMembers(trip.reservations, seatNum);
-const companions = members
-  .filter(m => String(m.seat) !== String(seatNum))
-  .map(m => `${m.seat} (${m.name || 'Sem nome'})`)
-  .join(', ');
 
-if (companions) {
-  doc.setFont('helvetica', 'bold');
-  doc.text('Acompanhantes:', 14, y + 36);
-  doc.setFont('helvetica', 'normal');
-  doc.text(doc.splitTextToSize(companions, 88)[0], 42, y + 36);
-}
-    doc.setFontSize(7.5);
-doc.setTextColor(100, 116, 139);
-doc.text(
-  'Apresente este comprovante no embarque. Documento oficial com foto obrigatório.',
-  10,
-  196
-);
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text(
+        'Apresente este comprovante no embarque. Documento oficial com foto obrigatório.',
+        10,
+        196
+      );
 
       window.open(doc.output('bloburl'), '_blank');
       showToast(`Bilhete da poltrona ${paddedSeat} aberto em PDF!`, 'success');
@@ -3024,43 +3061,17 @@ doc.text(
         closeTripModal();
         closeSettingsModal();
         closeConfirmModal();
+        closePassengerSearchModal();
       }
     });
 
     (function init() {
-    populateBoardingDropoffOptions();
+      populateBoardingDropoffOptions();
       applySettingsToUI();
       renderAll();
       syncFromSupabase(true);
-   })();
+    })();
   </script>
   <script src="./bloqueio.js"></script>
-<div id="passenger-search-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
-    <div class="px-5 py-4 border-b flex items-center justify-between gap-3">
-      <div>
-        <h3 class="text-base font-bold text-slate-900">Buscar cliente</h3>
-        <p class="text-xs text-slate-500">Pesquise por nome, RG/CPF ou telefone na viagem atual e anteriores.</p>
-      </div>
-      <button type="button" onclick="closePassengerSearchModal()" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 text-sm font-semibold">
-        ✕
-      </button>
-    </div>
-
-    <div class="p-4 border-b bg-slate-50">
-      <input
-        type="text"
-        id="passenger-search-input"
-        oninput="renderPassengerSearchResults()"
-        placeholder="Ex.: Maria, 123.456.789-00 ou (74) 99999-9999"
-        class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-      />
-    </div>
-
-    <div id="passenger-search-results" class="p-4 overflow-y-auto space-y-2.5 bg-slate-50/60 flex-1 text-sm">
-      <p class="text-slate-500">Digite pelo menos 2 caracteres para buscar.</p>
-    </div>
-  </div>
-</div>
 </body>
 </html>
