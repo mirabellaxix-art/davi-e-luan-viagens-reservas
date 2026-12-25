@@ -1731,7 +1731,50 @@ function openSeatModal(seatNum, posLabel) {
         bookedAt: (existing && !existing.isDriverSeat && existing.bookedAt) ? existing.bookedAt : formatNowBR()
       };
     }
-function persistSeatForm() {
+function normalizeText(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function normalizeDigits(str) {
+  return String(str || '').replace(/\D/g, '');
+}
+
+function findDuplicatePassenger(trip, candidate) {
+  const reservations = trip?.reservations || {};
+  const candDoc = normalizeDigits(candidate.doc);
+  const candNameDigits = normalizeDigits(candidate.name);
+  const candPhone = normalizeDigits(candidate.phone);
+  const candName = normalizeText(candidate.name);
+  const candDocs = new Set([candDoc, candNameDigits].filter(d => d.length >= 5));
+
+  for (const [seatKey, res] of Object.entries(reservations)) {
+    if (!res || res.isDriverSeat) continue;
+    if (Number(seatKey) === Number(candidate.seat)) continue;
+
+    const resDocs = new Set(
+      [normalizeDigits(res.doc), normalizeDigits(res.name)].filter(d => d.length >= 5)
+    );
+    if ([...candDocs].some(d => resDocs.has(d))) {
+      return { ...res, seat: seatKey, matchType: 'doc' };
+    }
+
+    const resPhone = normalizeDigits(res.phone);
+    if (candPhone && candPhone.length >= 8 && resPhone === candPhone) {
+      return { ...res, seat: seatKey, matchType: 'phone' };
+    }
+
+    const resName = normalizeText(res.name);
+    if (candName && resName === candName) {
+      return { ...res, seat: seatKey, matchType: 'name' };
+    }
+  }
+  return null;
+}function persistSeatForm() {
   const name = document.getElementById('form-name').value.trim();
   const boarding = document.getElementById('form-boarding').value.trim();
   const dropoff = document.getElementById('form-dropoff').value.trim();
