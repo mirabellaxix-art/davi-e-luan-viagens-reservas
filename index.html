@@ -1733,8 +1733,8 @@ populateBoardingDropoffOptions(existingRes?.boarding, existingRes?.dropoff);
         authStatus: isMinorOrHasLap ? document.getElementById('form-auth-status').value : '',
         authNote: isMinorOrHasLap ? document.getElementById('form-auth-note').value.trim() : '',
         priorities,
-        setVal('form-boarding-time', '');
         boarding: document.getElementById('form-boarding').value.trim(),
+        boardingTime: (document.getElementById('form-boarding-time')?.value || '').trim(),
         dropoff: document.getElementById('form-dropoff').value.trim(),
         paymentStatus,
         price,
