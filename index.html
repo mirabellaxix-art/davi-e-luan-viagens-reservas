@@ -58,6 +58,15 @@
       .no-print { display: none !important; }
       body { background: #fff; }
     }
+    #seat-modal.flex > div {
+      max-height: calc(100dvh - 1.5rem);
+      height: calc(100dvh - 1.5rem);
+    }
+    #seat-form {
+      min-height: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
