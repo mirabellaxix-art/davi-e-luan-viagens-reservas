@@ -2202,10 +2202,7 @@ function formatPaymentTag(res) {
     });
     return { text: `Cobrar ${valStr}`, type: 'partial' };
   }
-
-  return { text: '', type: 'unpaid' };
-}
-
+    
 function printBoardingListByState(stateFilter = 'ALL') {
   const trip = getActiveTrip();
   if (!trip) {
