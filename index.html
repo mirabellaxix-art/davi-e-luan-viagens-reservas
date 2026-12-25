@@ -2137,7 +2137,7 @@ function getNormalizedBoardingList(trip, stateFilter = 'ALL') {
 
   sortedGroups.forEach(g => g.passengers.sort((a, b) => a.seat - b.seat));
 
-  const totalSeats = Number(trip?.totalSeats || trip?.seatCount || 46);
+  const totalSeats = Number(trip?.seatsCount || trip?.totalSeats || trip?.seatCount || 46);
   const freeSeats = [];
   for (let i = 1; i <= totalSeats; i++) {
     if (!occupiedSeats.has(i)) freeSeats.push(i);
