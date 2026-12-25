@@ -1890,6 +1890,136 @@ function renderPassengerSearchResults() {
     `;
   }).join('');
 }
+const ROUTE_STOPS_BY_STATE = {
+  BA: [
+    'Umburanas - BA',
+    'Entrada da Lagoa - BA',
+    'Aurora - BA',
+    'Novo Achado - BA',
+    'Barragem - BA',
+    'Mucunã - BA',
+    'Batata - BA',
+    'Jacobina - BA',
+    'Miguel Calmon - BA',
+    'Porto Feliz - BA',
+    'França - BA',
+    'Várzea Nova - BA',
+    'Morro do Chapéu - BA',
+    'América Dourada - BA',
+    'Ipanema - BA',
+    'Trevo de Cafarnaum - BA',
+    'João Dourado - BA',
+    'Irecê - BA',
+    'Central - BA',
+    'Rio Verde - BA',
+    'Xique-Xique - BA',
+    'Barra do Rio Grande - BA'
+  ],
+  MG: [
+    'Araxá - MG',
+    'Perdizes - MG',
+    'Serra do Salitre - MG',
+    'Patos de Minas - MG',
+    'Montes Claros - MG',
+    'Patrocínio - MG',
+    'Trevo da Catiara - MG',
+    'Monte Azul - MG',
+    'Pirapora - MG',
+    'Mato Verde - MG',
+    'Porteirinha - MG',
+    'Espinosa - MG',
+    'Trevão da 040 - MG',
+    'Uberlândia - MG',
+    'Uberaba - MG',
+    'JK - MG'
+  ],
+  SP: [
+    'São Bernardo - SP',
+    'Santo André - SP',
+    'Mauá - SP',
+    'Jacupêssego - SP',
+    'Praça do Forró - SP',
+    'Princesa Isabel - SP',
+    'Editora Abril - SP',
+    'Km 14 da Rodovia Anhanguera - SP',
+    'Morro Doce / Km 24 - SP',
+    'Fazendinha / Km 29 - SP',
+    'Cajamar / Km 39 - SP',
+    'Jundiaí - SP',
+    'Campinas - SP',
+    'Limeira - SP',
+    'Louveira - SP',
+    'Araras - SP',
+    'Sumaré - SP',
+    'Franca - SP',
+    'Brodowski - SP',
+    'Ribeirão Preto - SP'
+  ]
+};
+
+function getAllRouteStops() {
+  return [
+    ...ROUTE_STOPS_BY_STATE.BA,
+    ...ROUTE_STOPS_BY_STATE.MG,
+    ...ROUTE_STOPS_BY_STATE.SP
+  ];
+}
+
+function populateBoardingDropoffOptions(selectedBoarding = '', selectedDropoff = '') {
+  const stops = getAllRouteStops();
+  const boardingEl = document.getElementById('form-boarding');
+  const dropoffEl = document.getElementById('form-dropoff');
+
+  // Se for <select>, preenche agrupado por estado na ordem exata
+  const fillSelect = (el, currentValue) => {
+    if (!el || el.tagName !== 'SELECT') return;
+    const base = ['<option value="">Selecione...</option>'];
+    const labels = {
+      BA: 'Bahia (Umburanas → Barra do Rio Grande)',
+      MG: 'Minas Gerais (Araxá → JK)',
+      SP: 'São Paulo (São Bernardo → Ribeirão Preto)'
+    };
+    const grouped = Object.entries(ROUTE_STOPS_BY_STATE).map(([uf, cities]) => {
+      const opts = cities
+        .map(city => `<option value="${escapeHtml(city)}">${escapeHtml(city)}</option>`)
+        .join('');
+      return `<optgroup label="${labels[uf] || uf}">${opts}</optgroup>`;
+    });
+    el.innerHTML = base.concat(grouped).join('');
+
+    // Mantém valor antigo se a reserva já tiver um local digitado diferente
+    if (currentValue && !stops.includes(currentValue)) {
+      el.insertAdjacentHTML(
+        'beforeend',
+        `<option value="${escapeHtml(currentValue)}">${escapeHtml(currentValue)}</option>`
+      );
+    }
+    el.value = currentValue || '';
+  };
+
+  fillSelect(boardingEl, selectedBoarding);
+  fillSelect(dropoffEl, selectedDropoff);
+
+  // Se for <input type="text">, cria/atualiza um datalist com sugestões na ordem
+  let datalist = document.getElementById('route-stops-list');
+  if ((boardingEl && boardingEl.tagName === 'INPUT') || (dropoffEl && dropoffEl.tagName === 'INPUT')) {
+    if (!datalist) {
+      datalist = document.createElement('datalist');
+      datalist.id = 'route-stops-list';
+      document.body.appendChild(datalist);
+    }
+    datalist.innerHTML = stops
+      .map(city => `<option value="${escapeHtml(city)}"></option>`)
+      .join('');
+
+    if (boardingEl && boardingEl.tagName === 'INPUT') {
+      boardingEl.setAttribute('list', 'route-stops-list');
+    }
+    if (dropoffEl && dropoffEl.tagName === 'INPUT') {
+      dropoffEl.setAttribute('list', 'route-stops-list');
+    }
+  }
+}
     
     function persistSeatForm() {
   const name = document.getElementById('form-name').value.trim();
