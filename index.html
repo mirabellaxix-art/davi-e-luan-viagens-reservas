@@ -58,20 +58,28 @@
       .no-print { display: none !important; }
       body { background: #fff; }
     }
+   #seat-modal.flex {
+      align-items: center !important;
+      justify-content: center !important;
+      overflow: hidden !important;
+    }
     #seat-modal.flex > div {
-  height: calc(100dvh - 1.5rem) !important;
-  max-height: calc(100dvh - 1.5rem) !important;
-  display: flex !important;
-  flex-direction: column !important;
-  overflow: hidden !important;
-}
-#seat-modal.flex #seat-form {
-  flex: 1 1 0% !important;
-  min-height: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  overflow: hidden !important;
-}
+      width: min(42rem, calc(100vw - 1.5rem)) !important;
+      height: calc(100dvh - 1.5rem) !important;
+      max-height: calc(100dvh - 1.5rem) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+      background-color: #ffffff !important;
+    }
+    #seat-modal.flex #seat-form {
+      flex: 1 1 0% !important;
+      min-height: 0 !important;
+      height: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+    }
 #seat-modal.flex #seat-form > div:first-child {
   flex: 1 1 0% !important;
   min-height: 0 !important;
