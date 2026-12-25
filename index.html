@@ -203,6 +203,10 @@
               <option value="name">Por Ordem Alfabética</option>
             </select>
           </div>
+          <label class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+            <input type="checkbox" id="manifest-include-values" checked class="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+            <span>Incluir valores no PDF</span>
+          </label>
           <button type="button" onclick="generateManifestPDF()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-sm transition cursor-pointer">
             <i data-lucide="file-text" class="w-4 h-4"></i>
             <span>Abrir Lista em PDF</span>
@@ -2919,6 +2923,7 @@
       if (!trip) return;
 
       const sortBy = document.getElementById('manifest-sort').value;
+      const includeValues = document.getElementById('manifest-include-values')?.checked ?? true;
       const passengers = Object.values(trip.reservations || {}).filter(r => !r.isDriverSeat);
 
       if (sortBy === 'boarding') {
@@ -2959,46 +2964,145 @@
         30
       );
 
-      const tableRows = passengers.map(r => {
-        const extras = [];
-        if (r.priorities?.length) extras.push(r.priorities.join(', '));
-        if (r.lapChildName) extras.push(`Colo: ${r.lapChildName}${r.lapChildAge ? ' (' + r.lapChildAge + ')' : ''}`);
-        if (r.authStatus) extras.push(`Aut: ${r.authStatus}`);
-        if (r.notes) extras.push(r.notes);
+      if (includeValues) {
+        let totalPrevisto = 0;
+        let totalRecebido = 0;
+        let totalPendente = 0;
+        let qtdPago = 0;
+        let qtd50 = 0;
+        let qtdPendente = 0;
 
-        return [
-          String(r.seat).padStart(2, '0'),
-          r.name || '-',
-          r.doc || '-',
-          r.phone || '-',
-          r.boarding || '-',
-          r.dropoff || '-',
-          getPaymentLabel(r),
-          r.attendant || '-',
-          extras.join(' | ') || '-'
-        ];
-      });
+        const tableRows = passengers.map(r => {
+          const valor = Number(r.price || 0);
+          const pago = getPaidDisplayValue(r);
+          const falta = Math.max(0, valor - pago);
 
-      doc.autoTable({
-        startY: 34,
-        head: [['Polt.', 'Passageiro', 'RG / CPF', 'Telefone', 'Embarque', 'Destino', 'Pagamento', 'Atend.', 'Observações / Colo / Aut.']],
-        body: tableRows,
-        theme: 'grid',
-        styles: { fontSize: 7.8, cellPadding: 2, textColor: [15, 23, 42] },
-        headStyles: { fillColor: [30, 41, 59], textColor: [255, 255, 255], fontStyle: 'bold' },
-        alternateRowStyles: { fillColor: [248, 250, 252] },
-        columnStyles: {
-          0: { cellWidth: 13, halign: 'center', fontStyle: 'bold' },
-          1: { cellWidth: 46, fontStyle: 'bold' },
-          2: { cellWidth: 27 },
-          3: { cellWidth: 28 },
-          4: { cellWidth: 36 },
-          5: { cellWidth: 38 },
-          6: { cellWidth: 28 },
-          7: { cellWidth: 20 },
-          8: { cellWidth: 'auto' }
+          totalPrevisto += valor;
+          totalRecebido += pago;
+          totalPendente += falta;
+
+          if (r.paymentStatus === 'Pago') qtdPago++;
+          else if (r.paymentStatus === 'Pago 50%') qtd50++;
+          else qtdPendente++;
+
+          const extras = [];
+          if (r.priorities?.length) extras.push(r.priorities.join(', '));
+          if (r.lapChildName) extras.push(`Colo: ${r.lapChildName}${r.lapChildAge ? ' (' + r.lapChildAge + ')' : ''}`);
+          if (r.authStatus) extras.push(`Aut: ${r.authStatus}`);
+          if (r.notes) extras.push(r.notes);
+
+          return [
+            String(r.seat).padStart(2, '0'),
+            r.name || '-',
+            r.phone || '-',
+            r.boarding || '-',
+            r.dropoff || '-',
+            formatCurrency(valor),
+            formatCurrency(pago),
+            falta > 0 ? formatCurrency(falta) : 'OK',
+            r.attendant || '-',
+            extras.join(' | ') || '-'
+          ];
+        });
+
+        doc.autoTable({
+          startY: 34,
+          head: [['Polt.', 'Passageiro', 'Telefone', 'Embarque', 'Destino', 'Valor', 'Pago', 'Falta', 'Atend.', 'Obs. / Colo / Aut.']],
+          body: tableRows,
+          foot: [[
+            '',
+            `TOTAIS (${passengers.length} passag.)`,
+            '',
+            '',
+            '',
+            formatCurrency(totalPrevisto),
+            formatCurrency(totalRecebido),
+            formatCurrency(totalPendente),
+            '',
+            ''
+          ]],
+          theme: 'grid',
+          styles: { fontSize: 7.4, cellPadding: 1.8, textColor: [15, 23, 42] },
+          headStyles: { fillColor: [30, 41, 59], textColor: [255, 255, 255], fontStyle: 'bold' },
+          footStyles: { fillColor: [226, 232, 240], textColor: [15, 23, 42], fontStyle: 'bold' },
+          alternateRowStyles: { fillColor: [248, 250, 252] },
+          columnStyles: {
+            0: { cellWidth: 11, halign: 'center', fontStyle: 'bold' },
+            1: { cellWidth: 42, fontStyle: 'bold' },
+            2: { cellWidth: 25 },
+            3: { cellWidth: 32 },
+            4: { cellWidth: 34 },
+            5: { cellWidth: 21, halign: 'right' },
+            6: { cellWidth: 21, halign: 'right' },
+            7: { cellWidth: 21, halign: 'right', fontStyle: 'bold' },
+            8: { cellWidth: 18 },
+            9: { cellWidth: 'auto' }
+          }
+        });
+
+        let finalY = (doc.lastAutoTable?.finalY || 34) + 8;
+        if (finalY > 182) {
+          doc.addPage();
+          finalY = 20;
         }
-      });
+        doc.setFillColor(248, 250, 252);
+        doc.setDrawColor(203, 213, 225);
+        doc.roundedRect(12, finalY, 273, 18, 2, 2, 'FD');
+
+        doc.setFontSize(8.5);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(15, 23, 42);
+        doc.text('RESUMO FINANCEIRO DA VIAGEM', 16, finalY + 6);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.2);
+        doc.text(
+          `Pagos: ${qtdPago}   |   Pago 50%: ${qtd50}   |   Pendentes: ${qtdPendente}   |   Total Previsto: ${formatCurrency(totalPrevisto)}   |   Recebido: ${formatCurrency(totalRecebido)}   |   A Cobrar: ${formatCurrency(totalPendente)}`,
+          16,
+          finalY + 13
+        );
+      } else {
+        const tableRows = passengers.map(r => {
+          const extras = [];
+          if (r.priorities?.length) extras.push(r.priorities.join(', '));
+          if (r.lapChildName) extras.push(`Colo: ${r.lapChildName}${r.lapChildAge ? ' (' + r.lapChildAge + ')' : ''}`);
+          if (r.authStatus) extras.push(`Aut: ${r.authStatus}`);
+          if (r.notes) extras.push(r.notes);
+
+          return [
+            String(r.seat).padStart(2, '0'),
+            r.name || '-',
+            r.doc || '-',
+            r.phone || '-',
+            r.boarding || '-',
+            r.dropoff || '-',
+            r.paymentStatus || '-',
+            r.attendant || '-',
+            extras.join(' | ') || '-'
+          ];
+        });
+
+        doc.autoTable({
+          startY: 34,
+          head: [['Polt.', 'Passageiro', 'RG / CPF', 'Telefone', 'Embarque', 'Destino', 'Status', 'Atend.', 'Observações / Colo / Aut.']],
+          body: tableRows,
+          theme: 'grid',
+          styles: { fontSize: 7.8, cellPadding: 2, textColor: [15, 23, 42] },
+          headStyles: { fillColor: [30, 41, 59], textColor: [255, 255, 255], fontStyle: 'bold' },
+          alternateRowStyles: { fillColor: [248, 250, 252] },
+          columnStyles: {
+            0: { cellWidth: 13, halign: 'center', fontStyle: 'bold' },
+            1: { cellWidth: 46, fontStyle: 'bold' },
+            2: { cellWidth: 27 },
+            3: { cellWidth: 28 },
+            4: { cellWidth: 36 },
+            5: { cellWidth: 38 },
+            6: { cellWidth: 22 },
+            7: { cellWidth: 20 },
+            8: { cellWidth: 'auto' }
+          }
+        });
+      }
 
       window.open(doc.output('bloburl'), '_blank');
       showToast('Lista de passageiros aberta em PDF!', 'success');
