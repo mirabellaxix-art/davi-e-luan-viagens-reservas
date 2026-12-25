@@ -1530,7 +1530,8 @@ const groupHtml = res.groupCode
 function openSeatModal(seatNum, posLabel) {
   const trip = getActiveTrip();
   if (!trip) return;
-
+const existingRes = trip?.reservations?.[seatNum] || null;
+populateBoardingDropoffOptions(existingRes?.boarding, existingRes?.dropoff);
   const setText = (id, val) => {
     const el = document.getElementById(id);
     if (el) el.textContent = val;
