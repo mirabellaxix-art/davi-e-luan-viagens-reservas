@@ -1777,7 +1777,121 @@ function findDuplicatePassenger(trip, candidate) {
     }
   }
   return null;
-}function persistSeatForm() {
+}
+    function openPassengerSearchModal() {
+  const modal = document.getElementById('passenger-search-modal');
+  const input = document.getElementById('passenger-search-input');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  if (input) {
+    input.value = '';
+    input.focus();
+  }
+  renderPassengerSearchResults();
+}
+
+function closePassengerSearchModal() {
+  const modal = document.getElementById('passenger-search-modal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function searchPassengersAcrossTrips(query) {
+  const qText = normalizeText(query);
+  const qDigits = normalizeDigits(query);
+  if (qText.length < 2 && qDigits.length < 3) return [];
+
+  const activeTrip = typeof getActiveTrip === 'function' ? getActiveTrip() : null;
+  const trips = Array.isArray(appState?.trips)
+    ? appState.trips
+    : Object.values(appState?.trips || {});
+
+  const matches = [];
+
+  for (const trip of trips) {
+    if (!trip?.reservations) continue;
+    const isCurrent = activeTrip && trip.id === activeTrip.id;
+
+    for (const [seatKey, res] of Object.entries(trip.reservations)) {
+      if (!res || res.isDriverSeat) continue;
+
+      const nameNorm = normalizeText(res.name);
+      const docDigits = normalizeDigits(res.doc);
+      const phoneDigits = normalizeDigits(res.phone);
+
+      const matchName = qText.length >= 2 && nameNorm.includes(qText);
+      const matchDoc = qDigits.length >= 3 && docDigits.includes(qDigits);
+      const matchPhone = qDigits.length >= 3 && phoneDigits.includes(qDigits);
+
+      if (matchName || matchDoc || matchPhone) {
+        matches.push({
+          tripId: trip.id,
+          tripLabel: trip.date || trip.title || trip.name || 'Viagem',
+          isCurrent,
+          seat: seatKey,
+          name: res.name || 'Sem nome',
+          doc: res.doc || '',
+          phone: res.phone || '',
+          boarding: res.boarding || '',
+          dropoff: res.dropoff || '',
+          attendant: res.attendant || ''
+        });
+      }
+    }
+  }
+
+  matches.sort((a, b) => Number(b.isCurrent) - Number(a.isCurrent) || Number(a.seat) - Number(b.seat));
+  return matches;
+}
+
+function renderPassengerSearchResults() {
+  const input = document.getElementById('passenger-search-input');
+  const container = document.getElementById('passenger-search-results');
+  if (!input || !container) return;
+
+  const query = input.value.trim();
+  const results = searchPassengersAcrossTrips(query);
+
+  if (query.length < 2 && normalizeDigits(query).length < 3) {
+    container.innerHTML = '<p class="text-slate-500">Digite pelo menos 2 caracteres para buscar.</p>';
+    return;
+  }
+
+  if (!results.length) {
+    container.innerHTML = '<p class="text-slate-500">Nenhum agendamento encontrado na viagem atual ou anteriores.</p>';
+    return;
+  }
+
+  container.innerHTML = results.map(item => {
+    const badge = item.isCurrent
+      ? '<span class="px-2 py-0.5 text-xs rounded bg-emerald-100 text-emerald-800 font-medium">Viagem atual</span>'
+      : '<span class="px-2 py-0.5 text-xs rounded bg-slate-200 text-slate-700 font-medium">Viagem anterior</span>';
+    const seatStr = String(item.seat).padStart(2, '0');
+
+    return `
+      <div class="p-3 border rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <strong class="text-slate-900">${escapeHtml(item.name)}</strong>
+            ${badge}
+            <span class="text-xs text-slate-600">Poltrona <strong>${escapeHtml(seatStr)}</strong></span>
+          </div>
+          <div class="text-xs text-slate-600 mt-1">
+            ${escapeHtml(item.tripLabel)}
+            ${item.boarding || item.dropoff ? ` • ${escapeHtml(item.boarding)} → ${escapeHtml(item.dropoff)}` : ''}
+            ${item.phone ? ` • Tel: ${escapeHtml(item.phone)}` : ''}
+            ${item.attendant ? ` • Atendente: ${escapeHtml(item.attendant)}` : ''}
+          </div>
+        </div>
+        ${item.isCurrent ? `<button type="button" onclick="closePassengerSearchModal(); openSeatModal('${escapeHtml(String(item.seat))}');" class="px-3 py-1.5 rounded bg-blue-600 text-white text-xs font-medium hover:bg-blue-700 shrink-0">Abrir poltrona</button>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+    
+    function persistSeatForm() {
   const name = document.getElementById('form-name').value.trim();
   const boarding = document.getElementById('form-boarding').value.trim();
   const dropoff = document.getElementById('form-dropoff').value.trim();
