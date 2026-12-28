@@ -2824,9 +2824,9 @@
       doc.text(doc.splitTextToSize(trip.route, 106)[0], 25, y + 6);
 
       doc.setFont('helvetica', 'bold');
-      doc.text('Data / Hora:', 14, y + 12);
-      doc.setFont('helvetica', 'normal');
-      doc.text(`${formatDateBR(trip.date)} às ${trip.time}`, 36, y + 12);
+doc.text('Data / Hora:', 14, y + 12);
+doc.setFont('helvetica', 'normal');
+doc.text(`${formatDateBR(trip.date)} às ${res.boardingTime || trip.time}`, 36, y + 12);
 
       doc.setFont('helvetica', 'bold');
       doc.text('Localizador:', 82, y + 12);
