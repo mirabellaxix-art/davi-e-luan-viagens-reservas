@@ -1654,7 +1654,7 @@
         setText('modal-seat-title', `Editar Poltrona ${padded}`);
         setVal('form-name', res.name || '');
         setVal('form-doc', res.doc || '');
-        setVal('form-phone', res.phone || '');
+        setVal('form-phone', formatPhoneBR(res.phone || ''));
         setVal('form-group-code', res.groupCode || '');
         setVal('form-age-group', res.ageGroup || 'Adulto');
         setVal('form-passenger-age', res.passengerAge || '');
@@ -3168,13 +3168,25 @@ doc.text(`${formatDateBR(trip.date)} às ${res.boardingTime || trip.time}`, 36, 
         closePassengerSearchModal();
       }
     });
-
+function formatPhoneBR(value) {
+  const digits = String(value || '').replace(/\D/g, '').slice(0, 11);
+  if (digits.length <= 2) return digits.length ? `(${digits}` : '';
+  if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+  if (digits.length <= 10) {
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
+  }
+  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+}
     (function init() {
-      populateBoardingDropoffOptions();
-      applySettingsToUI();
-      renderAll();
-      syncFromSupabase(true);
-    })();
+  populateBoardingDropoffOptions();
+  document.getElementById('form-phone')?.addEventListener('input', (e) => {
+    e.target.value = formatPhoneBR(e.target.value);
+  });
+  applySettingsToUI();
+  renderAll();
+  syncFromSupabase(true);
+})();
+    
   </script>
   <script src="./bloqueio.js"></script>
 </body>
