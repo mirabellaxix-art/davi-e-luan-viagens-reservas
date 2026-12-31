@@ -2160,9 +2160,16 @@
         const isKnownStop = stopIndexMap.has(normBoarding) || stopIndexMap.has(normNoUf);
         const resTime = getBoardingTimeMinutes(res, tripStartMinutes);
 
-        if (stateFilter !== 'ALL' && !isKnownStop) {
-          return;
-        }
+        const ufMatch = rawBoarding.match(/\b(BA|MG|SP)\b/i);
+const detectedUf = ufMatch ? ufMatch[1].toUpperCase() : null;
+const matchesStateFilter =
+  stateFilter === 'ALL' ||
+  isKnownStop ||
+  (stateFilter === 'BA' && detectedUf === 'BA') ||
+  (stateFilter === 'MG' && detectedUf === 'MG') ||
+  (stateFilter === 'SP' && detectedUf === 'SP') ||
+  (stateFilter === 'SP_MG' && (detectedUf === 'SP' || detectedUf === 'MG'));
+if (!matchesStateFilter) return;
 
         const displayStop = rawBoarding.replace(/\s*-\s*(BA|MG|SP)$/i, '');
         const order = isKnownStop
@@ -2191,14 +2198,12 @@
       });
 
       const sortedGroups = Array.from(groups.values()).sort((a, b) => {
-        if (a.order !== b.order) return a.order - b.order;
-        if (a.timeMinutes !== null && b.timeMinutes !== null) {
-          return a.timeMinutes - b.timeMinutes;
-        }
-        if (a.timeMinutes !== null) return -1;
-        if (b.timeMinutes !== null) return 1;
-        return a.label.localeCompare(b.label, 'pt-BR');
-      });
+  if (a.timeMinutes !== null && b.timeMinutes !== null) return a.timeMinutes - b.timeMinutes;
+  if (a.timeMinutes !== null) return -1;
+  if (b.timeMinutes !== null) return 1;
+  if (a.order !== b.order) return a.order - b.order;
+  return a.label.localeCompare(b.label, 'pt-BR');
+});
 
       sortedGroups.forEach(g => g.passengers.sort((a, b) => a.seat - b.seat));
 
